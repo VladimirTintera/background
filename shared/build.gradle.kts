@@ -34,12 +34,15 @@ kotlin {
 
     jvm()
 
+    // Compose 1.13 refuses web tests without an executable: the Skiko runtime is loaded from the webpack bundle.
     js {
         browser()
+        binaries.executable()
     }
 
     wasmJs {
         browser()
+        binaries.executable()
     }
 
     sourceSets {
@@ -77,6 +80,11 @@ kotlin {
 
 androidLibrary.configure {
     androidResources { enable = true }
+    compileSdk {
+        version = release(libs.versions.android.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.android.compileSdkMinorDemo.get().toInt()
+        }
+    }
 }
 // Pinned so the generated `Res` does not move whenever the project group changes.
 compose.resources {

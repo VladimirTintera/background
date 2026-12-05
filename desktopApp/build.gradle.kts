@@ -9,7 +9,8 @@ plugins {
 
 kotlin {
     dependencies {
-        implementation(compose.desktop.currentOs)
+        // Compose publishes one artifact with the binaries of every desktop OS; packaging drops the others.
+        implementation(libs.compose.ui)
         implementation(libs.kotlinx.coroutines.swing)
         implementation(projects.shared)
         implementation(libs.koin.core)
