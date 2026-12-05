@@ -59,6 +59,227 @@ Plugin version as the consumer.
 
 ---
 
+## Examples
+
+The examples upload photos. `PhotoApi` and `NetworkException` stand for the application's own code. Payloads
+are serialized with kotlinx.serialization, so the application needs the serialization Gradle plugin.
+
+### Write a task handler
+
+A handler receives its input, may report progress while it runs, and returns a result. Input, output and
+progress are all stored in the database, so a task survives the process being killed.
+
+```kotlin
+@Serializable
+data class UploadInput(val photoId: String)
+
+@Serializable
+data class UploadProgress(val sentBytes: Long, val totalBytes: Long)
+
+@Serializable
+data class UploadResult(val remoteUrl: String)
+
+class UploadPhotoHandler(
+    private val api: PhotoApi,
+) : TaskHandler<UploadInput, UploadResult, UploadProgress> {
+
+    override suspend fun TaskScope<UploadInput, UploadProgress>.run(): TaskResult<UploadResult> {
+        val url = try {
+            api.upload(data.photoId) { sent, total ->
+                setProgress(UploadProgress(sentBytes = sent, totalBytes = total))
+            }
+        } catch (e: NetworkException) {
+            // Retry follows the request's backoff criteria.
+            return if (retryCount < 5) TaskResult.retry() else TaskResult.failure()
+        }
+        return TaskResult.success(UploadResult(remoteUrl = url))
+    }
+}
+```
+
+Handlers without output or progress can implement `InputTaskHandler<Input>`, and handlers with no data at all
+can implement `SimpleTaskHandler`.
+
+### Register handlers and initialize
+
+Every handler is registered under an identifier, which is what gets stored with the task. Keep it stable:
+renaming the class is fine, changing the identifier orphans the tasks already in the database. When the
+payload classes change, raise `currentVersion` and pass `migrations` (see the demo app's
+[koinApp.kt](shared/src/commonMain/kotlin/eu/tintera/background/tasks/koinApp.kt)).
+
+With Koin (`tasks-koin-json`):
+
+```kotlin
+val tasksModule = module {
+    single { TaskManagerConfiguration(context = androidContext()) } // per platform, see below
+    taskManagerBootstrapper()
+
+    taskHandler(identifier = "photo-upload") {
+        factoryOf(::UploadPhotoHandler)
+    }
+}
+
+// Application.onCreate on Android, didFinishLaunchingWithOptions on iOS, main() on desktop.
+Tasks.registry.registering {
+    startKoin {
+        androidContext(this@App)
+        modules(tasksModule)
+    }
+}
+```
+
+Without Koin (`tasks-runtime` and `tasks-serialization-json`):
+
+```kotlin
+Tasks.registry.registering {
+    Tasks.registry.register<UploadInput, UploadResult, UploadProgress>(identifier = "photo-upload") {
+        UploadPhotoHandler(api)
+    }
+}
+TasksInitializer.initialize(TaskManagerConfiguration(context = applicationContext))
+```
+
+`registering { }` tells the library when registration is done. The system may start a task before the
+application has registered its handlers, and inside the block the library waits for them instead of failing
+(see [Initialization](docs/architecture.md#5-runtime--bootstrap)).
+
+The configuration is platform specific:
+
+```kotlin
+// Android
+TaskManagerConfiguration(context = applicationContext)
+
+// iOS: list both identifiers in Info.plist under BGTaskSchedulerPermittedIdentifiers and enable
+// the "fetch" and "processing" UIBackgroundModes. Initialize before didFinishLaunchingWithOptions returns.
+TaskManagerConfiguration(
+    bgProcessingTaskIdentifier = "com.example.app.BgProcessingTask",
+    appRefreshTaskIdentifier = "com.example.app.AppRefreshTask",
+)
+
+// Desktop (JVM): the database goes to the platform's application data directory.
+TaskManagerConfiguration(appName = "MyApp")
+
+// Web
+TaskManagerConfiguration()
+```
+
+### Enqueue tasks
+
+```kotlin
+val taskManager = Tasks.taskManager
+
+fun uploadRequest(photoId: String) = taskRequest<UploadPhotoHandler, UploadInput>(
+    identifier = "photo-upload",
+    data = UploadInput(photoId = photoId),
+    constraints = Constraints.NETWORK_REQUIRED,
+    tags = tags { label("uploads") },
+    backoffCriteria = BackoffCriteria(BackoffPolicy.Exponential, delay = 30.seconds),
+)
+
+// A one-off task. The returned id is used to observe or cancel it.
+val id: Uuid = taskManager.enqueueTask(uploadRequest("42"))
+
+// At most one task with this name. Keep ignores the new request while one is unfinished;
+// Replace cancels the old one; Append runs the new one after it.
+taskManager.enqueueUniqueTask(
+    task = uploadRequest("42"),
+    uniqueName = "upload-42",
+    existingTaskPolicy = ExistingTaskPolicy.Keep,
+)
+
+// A periodic task.
+taskManager.enqueuePeriodicUniqueTask(
+    task = taskRequest<SyncHandler, Unit>(identifier = "sync", data = Unit),
+    repeatInterval = 6.hours,
+)
+```
+
+Tasks can be chained. Tasks in a list run in parallel, and the next step starts once all of them have
+succeeded. It can read their outputs:
+
+```kotlin
+taskManager.enqueueContinuation(
+    listOf(uploadRequest("1"), uploadRequest("2"), uploadRequest("3")) then
+        taskRequest<CreateAlbumHandler, AlbumInput>(identifier = "create-album", data = AlbumInput("Trip"))
+)
+
+class CreateAlbumHandler(
+    private val api: PhotoApi,
+) : TaskHandler<AlbumInput, Unit, Unit> {
+
+    override suspend fun TaskScope<AlbumInput, Unit>.run(): TaskResult<Unit> {
+        val urls = parentOutputsOfType<UploadResult>().map { it.remoteUrl }
+        api.createAlbum(data.name, urls)
+        return TaskResult.success(Unit)
+    }
+}
+```
+
+### Observe state, progress and results
+
+Everything about a task is a `Flow<TaskInfo>`, so a UI can simply collect it:
+
+```kotlin
+taskManager.taskInfoById(id).collect { info ->
+    when (info?.state) {
+        State.Enqueued -> showWaiting()                 // waiting for its delay, constraints or a retry
+        State.Blocked -> showWaiting()                  // waiting for its parents in a chain
+        State.Running -> info.progressAs<UploadProgress>()?.let { showProgress(it.sentBytes, it.totalBytes) }
+        State.Succeeded -> showDone(info.outputAs<UploadResult>()?.remoteUrl)
+        State.Failed, State.Cancelled -> showFailed()
+        null -> Unit                                    // unknown id, or the result was already cleaned up
+    }
+}
+```
+
+`TaskInfo` also carries `runAttemptCount`, `nextScheduledTime`, `tags` and timestamps. Results are kept for
+at least `keepResultsForAtLeast` (24 hours by default).
+
+Lists of tasks are observed by tag, or with a query. Values within one criterion are alternatives, criteria
+are combined:
+
+```kotlin
+val uploads: Flow<List<TaskInfo>> = taskManager.taskInfosByTag("uploads")
+
+val activeUploads: Flow<List<TaskInfo>> = taskManager.taskInfos {
+    addTags("uploads")
+    addStates(State.Enqueued, State.Blocked, State.Running)
+}
+```
+
+To react to every task in one place, for logging or analytics, implement `TaskLifecycleObserver` and pass it
+to `TasksInitializer.initialize(taskLifecycleObservers = …)`, or with Koin bind it with
+`factoryOf(::UploadLogger) bind TaskLifecycleObserver::class`.
+
+### Cancel tasks
+
+```kotlin
+taskManager.cancelTaskById(id)
+taskManager.cancelTasksByTag("uploads")
+```
+
+A running handler is cancelled as a coroutine, so `finally` blocks and cancellable calls behave as usual.
+
+### Keep an operation alive with guard
+
+For work that only needs to finish while the app is alive, such as saving a draft when the user leaves the
+screen, skip the task manager and use guard directly. In the foreground this costs nothing. If the app goes
+to the background halfway through, guard keeps it running for as long as the OS allows, and cancels the
+block cleanly when that time is up.
+
+```kotlin
+viewModelScope.launch {
+    Tasks.executionEnvironment {
+        repository.saveDraft(draft)
+    }
+}
+```
+
+Without the task manager, create the environment with `ExecutionEnvironmentFactory.create(...)` from the
+`guard` module.
+
+---
+
 ## Project Structure
 
 * **Low-level execution**:
