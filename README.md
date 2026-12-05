@@ -88,3 +88,11 @@ Plugin version as the consumer.
 * **Demo app**:
   * [shared](shared): shared Compose Multiplatform UI logic and test handlers.
   * `androidApp`, `desktopApp`, `iosApp`, `webApp`: platform-specific application wrappers.
+
+---
+
+## License
+
+Copyright 2026 Vladimír Tintěra
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
