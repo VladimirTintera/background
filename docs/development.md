@@ -9,7 +9,8 @@ This guide describes how to set up, build, test, and run the **Background** KMP 
 To compile and run the project, ensure your environment meets the following requirements:
 * **JDK**: Gradle runs on JDK 25 (`gradle/gradle-daemon-jvm.properties`); the toolchain resolver downloads it if
   it is missing. The libraries compile for a JDK 11 toolchain.
-* **Android SDK**: compile SDK 37, minimum SDK 26 (`gradle/libs.versions.toml`).
+* **Android SDK**: compile SDK 37 for the libraries and 37.2 for the demo apps (Compose needs it), minimum SDK 26
+  (`gradle/libs.versions.toml`).
 * **iOS Development**: Xcode (required for building the iOS target).
 
 ---
