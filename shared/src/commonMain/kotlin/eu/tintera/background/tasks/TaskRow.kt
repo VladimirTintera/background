@@ -24,9 +24,9 @@ import eu.tintera.time.format.DateTimeFormat
 import eu.tintera.time.format.context.format
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.painterResource
-import background.shared.generated.resources.Res
-import background.shared.generated.resources.check_24dp_1f1f1f_fill0_wght400_grad0_opsz24
-import background.shared.generated.resources.schedule_24dp_1f1f1f_fill0_wght400_grad0_opsz24
+import eu.tintera.background.shared.generated.resources.Res
+import eu.tintera.background.shared.generated.resources.check_24dp_1f1f1f_fill0_wght400_grad0_opsz24
+import eu.tintera.background.shared.generated.resources.schedule_24dp_1f1f1f_fill0_wght400_grad0_opsz24
 
 @Composable
 context(locale: AppLocale, timeZone: TimeZone)

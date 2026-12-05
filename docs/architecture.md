@@ -1,6 +1,6 @@
-# Architecture Overview - TaskManager
+# Architecture Overview - Background
 
-This document outlines the architecture and modular structure of the **TaskManager** library, a Kotlin Multiplatform (KMP) task manager (work manager) designed for concurrent, constraint-based background work on Android, iOS, Web, and Desktop (JVM).
+This document outlines the architecture and modular structure of **Background**, a pair of Kotlin Multiplatform (KMP) libraries for background work on Android, iOS, Web, and Desktop (JVM): **guard**, which makes the most of the time the operating system grants, and **tasks**, a task manager (work manager) for concurrent, constraint-based background work built on top of it.
 
 ---
 

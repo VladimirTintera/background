@@ -16,8 +16,8 @@ import eu.tintera.background.tasks.handlers.TestHandler
 import eu.tintera.time.format.context.withRegionalContext
 import org.jetbrains.compose.resources.painterResource
 import org.koin.compose.viewmodel.koinViewModel
-import background.shared.generated.resources.Res
-import background.shared.generated.resources.close_24dp_1f1f1f_fill0_wght400_grad0_opsz24
+import eu.tintera.background.shared.generated.resources.Res
+import eu.tintera.background.shared.generated.resources.close_24dp_1f1f1f_fill0_wght400_grad0_opsz24
 import kotlin.uuid.Uuid
 
 

@@ -70,9 +70,3 @@ include(
     ":tasks:serialization:protobuf",
     ":tasks:serialization:compat"
 )
-
-//includeBuild("external/guard") {
-//    dependencySubstitution {
-//        substitute(module("eu.tintera:guard")).using(project(":guard"))
-//    }
-//}
