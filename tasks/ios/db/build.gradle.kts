@@ -1,5 +1,6 @@
 plugins {
     id("eu.tintera.background.kmp.library")
+    id("eu.tintera.background.publish")
 }
 kotlin {
 

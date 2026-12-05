@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.androidx.room)
     alias(libs.plugins.ksp)
     id("eu.tintera.background.android.library")
+    id("eu.tintera.background.publish")
 }
 
 room3 {

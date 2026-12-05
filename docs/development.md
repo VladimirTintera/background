@@ -99,3 +99,42 @@ The project uses **Room for Kotlin Multiplatform** (version in `gradle/libs.vers
   ```bash
   ./gradlew :tasks:db:kspCommonMainKotlinMetadata
   ```
+
+---
+
+## Publishing
+
+Every library module applies the `eu.tintera.background.publish` convention plugin and is listed under
+`nmcpAggregation` in the root `build.gradle.kts`. A new library module needs both, otherwise its dependents are
+published with a dependency nobody can resolve.
+
+Published coordinates are `eu.tintera.background:<path>`, e.g. `:tasks:core:db` → `tasks-core-db`. They differ
+from the projects' own Gradle groups on purpose (see `kmp/library.gradle.kts`).
+
+### Trying it locally
+
+```bash
+./gradlew publishAllPublicationsToLocalRepoRepository
+```
+
+writes unsigned artifacts to `build/local-repo`, which a consumer can use as `maven("<path>/build/local-repo")`.
+
+### Releasing
+
+1. Set `version=X.Y.Z` in `gradle.properties` and commit it to `main`.
+2. Run `scripts/release.sh`. It checks the branch and version, runs `check`, pushes `main` and, after
+   confirmation, pushes the tag `vX.Y.Z` and creates the GitHub Release.
+3. The tag starts `.github/workflows/publish.yml`, which tests, signs and uploads everything to the Central
+   Portal as one deployment, published automatically after validation.
+4. Set the next `-SNAPSHOT` version and commit it.
+
+The workflow needs these repository secrets: `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Central
+Portal user token), `SIGNING_KEY` (ASCII-armored private key), `SIGNING_KEY_ID` and `SIGNING_PASSWORD`.
+
+### Monthly file limit
+
+The Central Portal limits how many files an organization publishes per calendar month, counted across all its
+namespaces (`eu.tintera` also covers other libraries) and including signatures and checksums. One release of
+this repository is about 720 artifacts, 1,440 checksums and 720 signatures — roughly 2,900 files. Check the
+[Usage Center](https://central.sonatype.com/publishing/usage) before releasing. The build already leaves out
+every optional file (SHA-256/512 checksums, checksums of signatures, javadoc content).

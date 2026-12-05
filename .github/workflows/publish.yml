@@ -1,0 +1,64 @@
+name: Publish to Maven Central
+
+on:
+  push:
+    tags:
+      - 'v*' # e.g. v0.1.0, created by scripts/release.sh
+
+jobs:
+  publish:
+    name: Test, sign and publish
+    # Kotlin/Native needs macOS for the iOS targets.
+    runs-on: macos-latest
+    if: github.repository == 'VladimirTintera/background'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # The Gradle daemon runs on JDK 25 (gradle/gradle-daemon-jvm.properties); installing it here saves the
+      # toolchain download.
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: '25'
+          cache: 'gradle'
+
+      - name: Extract version from tag
+        id: get_version
+        run: |
+          TAG_NAME="${{ github.ref_name }}"
+          echo "version=${TAG_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Run verification tests
+        run: ./gradlew check --no-build-cache
+
+      # One Gradle run publishes the same signed files to build/local-repo (kept as a workflow artifact) and to
+      # the Central Portal. Property names map to environment variables in publish.gradle.kts / build.gradle.kts.
+      - name: Publish to local repository and Maven Central
+        run: |
+          ./gradlew publishAllPublicationsToLocalRepoRepository publishAggregationToCentralPortal \
+            -Pversion=${{ steps.get_version.outputs.version }} --no-build-cache
+        env:
+          MAVENCENTRALUSERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVENCENTRALPASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEYID: ${{ secrets.SIGNING_KEY_ID }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+
+      - name: Package local repository
+        run: cd build/local-repo && zip -r ../local-repo-release.zip .
+
+      - name: Upload local repository
+        uses: actions/upload-artifact@v7
+        with:
+          name: local-repo-release
+          path: build/local-repo-release.zip
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
