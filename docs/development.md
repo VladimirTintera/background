@@ -1,14 +1,15 @@
 # Development Guide
 
-This guide describes how to set up, build, test, and run the **TaskManager** KMP project.
+This guide describes how to set up, build, test, and run the **Background** KMP project.
 
 ---
 
 ## Prerequisites
 
 To compile and run the project, ensure your environment meets the following requirements:
-* **JDK**: JDK 11 (minimum) is configured for Gradle.
-* **Android SDK**: Compile SDK version 36, minimum SDK version 26.
+* **JDK**: Gradle runs on JDK 25 (`gradle/gradle-daemon-jvm.properties`); the toolchain resolver downloads it if
+  it is missing. The libraries compile for a JDK 11 toolchain.
+* **Android SDK**: compile SDK 37, minimum SDK 26 (`gradle/libs.versions.toml`).
 * **iOS Development**: Xcode (required for building the iOS target).
 
 ---
@@ -17,7 +18,7 @@ To compile and run the project, ensure your environment meets the following requ
 
 You can run these commands from the root directory using the Gradle wrapper:
 
-### 1. Cleaning and Sestavení (Build)
+### 1. Cleaning and building
 - **Clean project:**
   ```bash
   ./gradlew clean
@@ -31,7 +32,7 @@ You can run these commands from the root directory using the Gradle wrapper:
   ./gradlew compileKotlin
   ```
 
-### 2. running target applications (Demo App)
+### 2. Running the demo apps
 
 The demo apps are defined in individual platform-specific modules:
 
@@ -73,17 +74,17 @@ Testing is modularized. You can run all tests or focus on specific modules:
   ```
 * **Core:**
   ```bash
-  ./gradlew :core:jvmTest
+  ./gradlew :tasks:core:core:jvmTest
   ```
 * **Engine:**
   ```bash
-  ./gradlew :engine:jvmTest
+  ./gradlew :tasks:engine:engine:jvmTest
   ```
 * **Database (`db`):**
   ```bash
-  ./gradlew :db:jvmTest
+  ./gradlew :tasks:db:jvmTest
   ```
-* **Shared (Demo Logika):**
+* **Shared (demo logic):**
   ```bash
   ./gradlew :shared:jvmTest
   ```
@@ -92,9 +93,9 @@ Testing is modularized. You can run all tests or focus on specific modules:
 
 ## Room / KSP Code Generation
 
-The project uses **Room for Kotlin Multiplatform** (version `3.0.0-alpha04`) and KSP for schema compilation and DAO implementation generation.
+The project uses **Room for Kotlin Multiplatform** (version in `gradle/libs.versions.toml`) and KSP for schema compilation and DAO implementation generation.
 - The generated code is compiled automatically when running any build or test target.
-- If you change any entity in [db](../db), compile or clean-build the project to regenerate the database bindings:
+- If you change any entity in [db](../tasks/db), compile or clean-build the project to regenerate the database bindings:
   ```bash
-  ./gradlew :db:kspCommonMainKotlinMetadata
+  ./gradlew :tasks:db:kspCommonMainKotlinMetadata
   ```

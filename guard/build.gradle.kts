@@ -6,9 +6,6 @@ plugins {
     id("eu.tintera.background.android.library")
 }
 
-group = "eu.tintera"
-version = "1.0.0"
-
 kotlin {
 
     compilerOptions {

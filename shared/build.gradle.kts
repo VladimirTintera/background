@@ -78,3 +78,7 @@ kotlin {
 androidLibrary.configure {
     androidResources { enable = true }
 }
+// Pinned so the generated `Res` does not move whenever the project group changes.
+compose.resources {
+    packageOfResClass = "eu.tintera.background.shared.generated.resources"
+}
