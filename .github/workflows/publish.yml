@@ -11,6 +11,8 @@ jobs:
     # Kotlin/Native needs macOS for the iOS targets.
     runs-on: macos-latest
     if: github.repository == 'VladimirTintera/background'
+    permissions:
+      contents: write # the GitHub Release at the end
 
     steps:
       - name: Checkout repository
@@ -55,6 +57,13 @@ jobs:
         with:
           name: local-repo-release
           path: build/local-repo-release.zip
+
+      # Only once the Central Portal accepted the upload, so a failed publish leaves no release behind. The notes list
+      # the pull requests merged since the previous release, sorted by label (.github/release.yml).
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --generate-notes --verify-tag
 
       - name: Upload test reports
         if: always()
