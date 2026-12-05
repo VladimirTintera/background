@@ -1,7 +1,7 @@
 #!/bin/zsh
 
 # Releases the version set in gradle.properties: runs the checks, pushes main and, after confirmation, pushes the
-# tag that makes .github/workflows/publish.yml publish to Maven Central.
+# tag that makes .github/workflows/publish.yml publish to Maven Central and then create the GitHub Release.
 #
 # Before running it: set `version=X.Y.Z` (no -SNAPSHOT) in gradle.properties and commit it to main.
 # One release is about 2,900 files, so keep the Central Portal monthly file limit in mind (docs/development.md).
@@ -60,23 +60,7 @@ if [[ ! "$choice" =~ ^[Yy]$ ]]; then
     exit 0
 fi
 
-PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
-
 git tag -a "$TAG" -m "Release $TAG"
 git push "$REMOTE" "$TAG"
-echo "✅ Tag '$TAG' pushed; the publish workflow is running: https://github.com/$REPO/actions"
-
-if command -v gh &> /dev/null; then
-    if [ -n "$PREVIOUS_TAG" ]; then
-        NOTES_ARGS=(--generate-notes --notes-start-tag "$PREVIOUS_TAG")
-    else
-        NOTES_ARGS=(--generate-notes)
-    fi
-    if gh release create "$TAG" --repo "$REPO" --title "Release $TAG" "${NOTES_ARGS[@]}"; then
-        echo "✅ GitHub Release '$TAG' created."
-    else
-        echo "❌ Could not create the GitHub Release (is 'gh auth login' done?): https://github.com/$REPO/releases/new?tag=$TAG"
-    fi
-else
-    echo "ℹ️ Create the GitHub Release by hand: https://github.com/$REPO/releases/new?tag=$TAG"
-fi
+echo "✅ Tag '$TAG' pushed. The publish workflow uploads to Maven Central and then creates the GitHub Release"
+echo "   with notes generated from the labelled pull requests: https://github.com/$REPO/actions"

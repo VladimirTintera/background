@@ -124,13 +124,31 @@ writes unsigned artifacts to `build/local-repo`, which a consumer can use as `ma
 
 1. Set `version=X.Y.Z` in `gradle.properties` and commit it to `main`.
 2. Run `scripts/release.sh`. It checks the branch and version, runs `check`, pushes `main` and, after
-   confirmation, pushes the tag `vX.Y.Z` and creates the GitHub Release.
+   confirmation, pushes the tag `vX.Y.Z`.
 3. The tag starts `.github/workflows/publish.yml`, which tests, signs and uploads everything to the Central
-   Portal as one deployment, published automatically after validation.
+   Portal as one deployment, published automatically after validation. Once the upload is accepted, it creates
+   the GitHub Release with generated notes (see below).
 4. Set the next `-SNAPSHOT` version and commit it.
 
 The workflow needs these repository secrets: `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Central
 Portal user token), `SIGNING_KEY` (ASCII-armored private key), `SIGNING_KEY_ID` and `SIGNING_PASSWORD`.
+
+### Release notes
+
+The GitHub Release lists the pull requests merged since the previous release. The PR title is the line in the
+notes, and the PR's label picks the section (`.github/release.yml`):
+
+| Label | Section |
+|---|---|
+| `breaking` | ⚠️ Breaking changes |
+| `enhancement` | New features |
+| `bug` | Fixes |
+| `dependencies` | Dependencies |
+| `internal` | left out (tests, CI, docs, refactoring) |
+
+So write PR titles for someone who uses the library, and give every PR one of these labels. The
+`Release notes label` check fails a PR without one. A title or label can still be fixed after merging, as long as
+the release has not been created yet.
 
 ### Monthly file limit
 
