@@ -31,6 +31,7 @@ serialization = "1.11.0"
 startupRuntime = "1.2.0"
 turbine = "1.2.1"
 time = "1.0.3"
+nmcp = "1.6.2"
 
 [libraries]
 androidx-lifecycle-process = { module = "androidx.lifecycle:lifecycle-process", version.ref = "lifecycleProcess" }
@@ -97,3 +98,4 @@ androidx-room = { id = "androidx.room3", version.ref = "room" }
 serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 koin-compiler = { id = "io.insert-koin.compiler.plugin", version.ref = "koin-plugin" }
+nmcp-aggregation = { id = "com.gradleup.nmcp.aggregation", version.ref = "nmcp" }

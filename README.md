@@ -27,7 +27,19 @@ application-initiated operations that only need to finish while the app is alive
 
 ## Using it
 
-The libraries are not published to a Maven repository yet. Until they are, include this repository as a
+Releases are published to Maven Central as `eu.tintera.background:<module>`, where the module name follows the
+project path: `guard`, `tasks-runtime`, `tasks-koin`, `tasks-koin-json`, `tasks-serialization-protobuf`, … Versions
+are listed on the [releases page](https://github.com/VladimirTintera/background/releases).
+
+```kotlin
+// build.gradle.kts
+dependencies {
+    implementation("eu.tintera.background:tasks-runtime:<version>")
+    implementation("eu.tintera.background:tasks-koin-json:<version>")
+}
+```
+
+To work against unreleased changes, include this repository as a
 [composite build](https://docs.gradle.org/current/userguide/composite_builds.html), for example as a git
 submodule, and map the modules you need:
 
