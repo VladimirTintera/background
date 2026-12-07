@@ -60,7 +60,6 @@ include(
     ":tasks:di",
     ":tasks:ios:ios",
     ":tasks:ios:db",
-    ":tasks:web",
     ":tasks:compat",
     ":tasks:koin:koin",
     ":tasks:koin:json",

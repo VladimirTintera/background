@@ -13,7 +13,6 @@ import eu.tintera.background.tasks.db.DatabaseConfiguration
 import eu.tintera.background.tasks.engine.db.engineDbModule
 import eu.tintera.background.tasks.runtime.WebAppStateObserver
 import eu.tintera.background.tasks.runtime.WebNetworkState
-import eu.tintera.background.tasks.web.sqliteDriver
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
@@ -42,7 +41,7 @@ internal fun webModule(
         DatabaseCleanupService {}
     } bind DatabaseCleanupService::class
 
-    single<SQLiteDriver> { config.sqLiteDriver ?: sqliteDriver() }
+    single<SQLiteDriver> { config.sqLiteDriver }
 
     single<DatabaseConfiguration> {
         object : DatabaseConfiguration {

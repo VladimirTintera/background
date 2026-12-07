@@ -54,7 +54,6 @@ dependencies {
     nmcpAggregation(projects.tasks.android.db)
     nmcpAggregation(projects.tasks.ios.ios)
     nmcpAggregation(projects.tasks.ios.db)
-    nmcpAggregation(projects.tasks.web)
     nmcpAggregation(projects.tasks.koin.koin)
     nmcpAggregation(projects.tasks.koin.json)
     nmcpAggregation(projects.tasks.koin.protobuf)

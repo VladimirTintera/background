@@ -2759,7 +2759,7 @@ source-map@^0.6.0, source-map@^0.6.1:
   resolved "https://registry.yarnpkg.com/source-map/-/source-map-0.6.1.tgz#74722af32e9614e9c287a8d0bbde48b5e2f1a263"
   integrity sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==
 
-"sqlite-wasm-worker@file:../../tasks/web/worker":
+"sqlite-wasm-worker@file:../../shared/worker":
   version "0.0.0"
   dependencies:
     "@sqlite.org/sqlite-wasm" "^3.50.1-build1"

@@ -73,7 +73,6 @@ kotlin {
         webMain.dependencies {
             implementation(projects.tasks.engine.engine)
             implementation(projects.tasks.engine.db)
-            implementation(projects.tasks.web)
         }
     }
 }

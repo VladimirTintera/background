@@ -159,8 +159,12 @@ TaskManagerConfiguration(
 // Desktop (JVM): the database goes to the platform's application data directory.
 TaskManagerConfiguration(appName = "MyApp")
 
-// Web
-TaskManagerConfiguration()
+// Web: the application brings the database driver, as with Room on the web. androidx.sqlite's
+// WebWorkerSQLiteDriver runs SQLite WebAssembly in a Web Worker the application bundles itself;
+// shared/worker in the demo is one that keeps the database in OPFS.
+TaskManagerConfiguration(
+    sqLiteDriver = WebWorkerSQLiteDriver(Worker(js("""new URL("my-sqlite-worker/worker.js", import.meta.url)"""))),
+)
 ```
 
 ### Enqueue tasks
@@ -300,7 +304,6 @@ Without the task manager, create the environment with `ExecutionEnvironmentFacto
 * **Platform modules**:
   * [android](tasks/android/android) / [android-db](tasks/android/db): Android WorkManager integration.
   * [ios](tasks/ios/ios) / [ios-db](tasks/ios/db): iOS BGTaskScheduler integrations.
-  * [web](tasks/web): SQLite WebAssembly worker database driver.
 
 * **Integrations**:
   * [koin](tasks/koin): Koin helpers for registering task handlers, with JSON, Protobuf and compat variants.
