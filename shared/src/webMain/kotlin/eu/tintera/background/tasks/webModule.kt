@@ -9,7 +9,7 @@ val KoinApplication.webModule
     get() = module {
 
         single {
-            TaskManagerConfiguration()
+            TaskManagerConfiguration(sqLiteDriver = sqliteWorkerDriver())
         }
 
         taskManagerBootstrapper {

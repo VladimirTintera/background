@@ -124,7 +124,6 @@ graph TD
     subgraph Platform Adapters
         Android[android] --> Engine
         IOS[ios] --> Engine
-        Web[web] --> DB
     end
 
     Runtime --> CoreDB
@@ -232,7 +231,6 @@ setup, not to the library.
 | **`compat`** | Compatibility layer for migrating from an untyped, map-shaped payload. | `Data`, `DataTaskHandler`, `DataTaskScope` |
 | **`android` / `android-db`** | Android integration using system WorkManager. | `WorkManagerTaskManager`, `TaskWorker` |
 | **`ios` / `ios-db`** | iOS BGTask Scheduler and background processing integration. | `BgTaskManager`, `BgProcessingTaskManager`, `AppRefreshTaskManager` |
-| **`web`** | SQLite WASM worker driver integration for web browser DB support. | `SQLiteWasmWorker`, `SQLiteDriver` |
 | **`koin-*`** | Client-facing Koin integration utilities for registering tasks. | `TaskRegistration`, `taskHandlerOf` |
 | **`serialization-*`** | Serialization formats supported (JSON, Protobuf, `compat` Data). | `jsonSerializer`, `protobufSerializer`, `dataSerializer` |
 | **`shared`** | Compose Multiplatform demo app UI and common demo handlers. | `App`, `MainViewModel`, `TestHandler` |
