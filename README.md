@@ -196,6 +196,14 @@ taskManager.enqueuePeriodicUniqueTask(
     task = taskRequest<SyncHandler, Unit>(identifier = "sync", data = Unit),
     repeatInterval = 6.hours,
 )
+
+// A task for a server inside a closed network (no internet behind the Wi-Fi). Android would
+// otherwise wait for a network it has validated as reaching the internet, which never comes.
+taskRequest<SyncHandler, Unit>(
+    identifier = "on-premise-sync",
+    data = Unit,
+    constraints = Constraints(requiresNetwork = true, allowsUnvalidatedNetwork = true),
+)
 ```
 
 Tasks can be chained. Tasks in a list run in parallel, and the next step starts once all of them have
