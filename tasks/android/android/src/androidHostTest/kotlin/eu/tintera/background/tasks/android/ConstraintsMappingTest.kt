@@ -44,4 +44,27 @@ class ConstraintsMappingTest {
         assertEquals(NetworkType.CONNECTED, work.requiredNetworkType)
         assertTrue(work.requiresDeviceIdle())
     }
+
+    // The unvalidated mapping itself needs `NetworkRequest`, which host tests cannot build; the decision that
+    // leads to it is tested here instead.
+
+    @Test
+    fun networkIsValidatedByDefault() {
+        assertEquals(NetworkConstraint.Validated, Constraints.NETWORK_REQUIRED.networkConstraint())
+    }
+
+    @Test
+    fun unvalidatedNetworkIsAllowedOnRequest() {
+        val constraints = Constraints(requiresNetwork = true, allowsUnvalidatedNetwork = true)
+
+        assertEquals(NetworkConstraint.Unvalidated, constraints.networkConstraint())
+    }
+
+    @Test
+    fun allowingUnvalidatedNetworkDoesNotRequireNetwork() {
+        val constraints = Constraints(allowsUnvalidatedNetwork = true)
+
+        assertEquals(NetworkConstraint.NotRequired, constraints.networkConstraint())
+        assertEquals(NetworkType.NOT_REQUIRED, constraints.toWorkConstraints().requiredNetworkType)
+    }
 }
