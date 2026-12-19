@@ -130,13 +130,17 @@ writes unsigned artifacts to `build/local-repo`, which a consumer can use as `ma
 
 ### Releasing
 
-1. Set `version=X.Y.Z` in `gradle.properties` and commit it to `main`.
-2. Run `scripts/release.sh`. It checks the branch and version, runs `check`, pushes `main` and, after
-   confirmation, pushes the tag `vX.Y.Z`.
+`main` accepts changes only through pull requests with green checks (a ruleset without exceptions), so the
+version changes go through pull requests too.
+
+1. Set `version=X.Y.Z` in `gradle.properties` in a pull request labelled `internal` (“Prepare release vX.Y.Z”),
+   merge it and pull `main`.
+2. Run `scripts/release.sh` on `main`. It checks that local `main` is exactly `origin/main` and that the version is
+   not a snapshot, runs `check` and, after confirmation, pushes the tag `vX.Y.Z`. It pushes no commits.
 3. The tag starts `.github/workflows/publish.yml`, which tests, signs and uploads everything to the Central
    Portal as one deployment, published automatically after validation. Once the upload is accepted, it creates
    the GitHub Release with generated notes (see below).
-4. Set the next `-SNAPSHOT` version and commit it.
+4. Set the next `-SNAPSHOT` version in another pull request labelled `internal`.
 
 The workflow needs these repository secrets: `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Central
 Portal user token), `SIGNING_KEY` (ASCII-armored private key), `SIGNING_KEY_ID` and `SIGNING_PASSWORD`.

@@ -1,9 +1,11 @@
 #!/bin/zsh
 
-# Releases the version set in gradle.properties: runs the checks, pushes main and, after confirmation, pushes the
-# tag that makes .github/workflows/publish.yml publish to Maven Central and then create the GitHub Release.
+# Releases the version set in gradle.properties: runs the checks and, after confirmation, pushes the tag that makes
+# .github/workflows/publish.yml publish to Maven Central and then create the GitHub Release.
 #
-# Before running it: set `version=X.Y.Z` (no -SNAPSHOT) in gradle.properties and commit it to main.
+# Before running it: set `version=X.Y.Z` (no -SNAPSHOT) in gradle.properties in a pull request labelled `internal`,
+# merge it and pull main. The ruleset on main accepts changes only through pull requests, so the script pushes no
+# commits, only the tag, and it tags exactly the commit CI checked on main.
 # One release is about 2,900 files, so keep the Central Portal monthly file limit in mind (docs/development.md).
 
 set -e
@@ -28,7 +30,9 @@ fi
 git fetch "$REMOTE" --tags
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse "$REMOTE/$MAIN_BRANCH")" ]; then
     if git merge-base --is-ancestor "$REMOTE/$MAIN_BRANCH" HEAD; then
-        echo "ℹ️ Local '$MAIN_BRANCH' has unpushed commits; they are pushed with the release."
+        echo "❌ Local '$MAIN_BRANCH' has commits that are not on '$REMOTE/$MAIN_BRANCH'. Changes reach '$MAIN_BRANCH'"
+        echo "   only through pull requests: move them to a branch, open a pull request and release once it is merged."
+        exit 1
     else
         echo "❌ Local '$MAIN_BRANCH' is behind '$REMOTE/$MAIN_BRANCH'. Run 'git pull' first."
         exit 1
@@ -38,7 +42,8 @@ fi
 VERSION_PROP=$(grep "^version=" gradle.properties | cut -d'=' -f2)
 if [[ "$VERSION_PROP" == *-SNAPSHOT ]]; then
     echo "❌ gradle.properties has a SNAPSHOT version ($VERSION_PROP)."
-    echo "   Set the release version and commit it: 'Prepare release vX.Y.Z'."
+    echo "   Set the release version in a pull request labelled 'internal' ('Prepare release vX.Y.Z'), merge it"
+    echo "   and pull '$MAIN_BRANCH'."
     exit 1
 fi
 TAG="v$VERSION_PROP"
@@ -49,9 +54,6 @@ fi
 
 echo "🧪 Running checks..."
 ./gradlew clean check
-
-echo "🚀 Pushing '$MAIN_BRANCH' to '$REMOTE'..."
-git push "$REMOTE" "$MAIN_BRANCH"
 
 echo -n "❓ Create and push tag '$TAG'? This publishes to Maven Central. [y/N]: "
 read -r choice
