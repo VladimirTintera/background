@@ -90,6 +90,14 @@ Testing is modularized. You can run all tests or focus on specific modules:
   ./gradlew :shared:jvmTest
   ```
 
+### 3. Continuous integration
+
+`.github/workflows/ci.yml` runs `./gradlew check` on every pull request and every push to `main`, on a
+GitHub-hosted macOS runner: the iOS targets need Kotlin/Native on macOS, and it is the same check the release runs,
+so a change that would stop a release fails on its pull request. A pull request from a first-time contributor
+waits until a maintainer approves the run. When the check fails, the test reports are attached to the run as the
+`test-reports` artifact.
+
 ---
 
 ## Room / KSP Code Generation
