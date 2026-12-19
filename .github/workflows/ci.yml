@@ -1,0 +1,61 @@
+name: CI
+
+# The same `check` the release runs (publish.yml), so a change that would stop a release fails on its pull request
+# instead of on the tag.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request makes the run for the previous commit pointless. Runs on main are kept, each one
+# checks a different merge.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Check
+    # Kotlin/Native needs macOS for the iOS targets; on Linux they would be skipped and an iOS-only break would
+    # first show up in the release.
+    runs-on: macos-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # Pull requests come from forks, so a modified gradle-wrapper.jar would run with the runner's permissions.
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      # The Gradle daemon runs on JDK 25 (gradle/gradle-daemon-jvm.properties); installing it here saves the
+      # toolchain download.
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: '25'
+          cache: 'gradle'
+
+      # The Kotlin/Native toolchain and its dependencies (~1 GB) live outside the Gradle cache, and downloading them
+      # is a large part of a cold run. They change only with the Kotlin version.
+      - name: Cache Kotlin/Native toolchain
+        uses: actions/cache@v5
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: konan-${{ runner.os }}-
+
+      - name: Run checks
+        run: ./gradlew check --continue
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
