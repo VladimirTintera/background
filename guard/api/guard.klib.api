@@ -1,0 +1,210 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background:guard>
+final enum class eu.tintera.background.guard/TokenState : kotlin/Enum<eu.tintera.background.guard/TokenState> { // eu.tintera.background.guard/TokenState|null[0]
+    enum entry ACTIVE // eu.tintera.background.guard/TokenState.ACTIVE|null[0]
+    enum entry CANCELLED // eu.tintera.background.guard/TokenState.CANCELLED|null[0]
+    enum entry INITIATED // eu.tintera.background.guard/TokenState.INITIATED|null[0]
+    enum entry RELEASED // eu.tintera.background.guard/TokenState.RELEASED|null[0]
+
+    final val entries // eu.tintera.background.guard/TokenState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.guard/TokenState> // eu.tintera.background.guard/TokenState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.guard/TokenState // eu.tintera.background.guard/TokenState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.guard/TokenState> // eu.tintera.background.guard/TokenState.values|values#static(){}[0]
+}
+
+abstract fun interface eu.tintera.background.guard/DisposableHandle { // eu.tintera.background.guard/DisposableHandle|null[0]
+    abstract fun dispose() // eu.tintera.background.guard/DisposableHandle.dispose|dispose(){}[0]
+}
+
+abstract fun interface eu.tintera.background.guard/TokenProducer { // eu.tintera.background.guard/TokenProducer|null[0]
+    open val providedObservers // eu.tintera.background.guard/TokenProducer.providedObservers|{}providedObservers[0]
+        open fun <get-providedObservers>(): kotlin.collections/List<eu.tintera.background.guard/ExecutionContextObserver> // eu.tintera.background.guard/TokenProducer.providedObservers.<get-providedObservers>|<get-providedObservers>(){}[0]
+
+    abstract fun token(): kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/TokenProducer.token|token(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExecutionContext { // eu.tintera.background.guard/ExecutionContext|null[0]
+    abstract val isExpired // eu.tintera.background.guard/ExecutionContext.isExpired|{}isExpired[0]
+        abstract fun <get-isExpired>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // eu.tintera.background.guard/ExecutionContext.isExpired.<get-isExpired>|<get-isExpired>(){}[0]
+
+    abstract suspend fun release() // eu.tintera.background.guard/ExecutionContext.release|release(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExecutionContextObserver { // eu.tintera.background.guard/ExecutionContextObserver|null[0]
+    open fun onPreCancel() // eu.tintera.background.guard/ExecutionContextObserver.onPreCancel|onPreCancel(){}[0]
+    open fun onStarted() // eu.tintera.background.guard/ExecutionContextObserver.onStarted|onStarted(){}[0]
+    open suspend fun onPreRelease() // eu.tintera.background.guard/ExecutionContextObserver.onPreRelease|onPreRelease(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExecutionContextObserverRegistry { // eu.tintera.background.guard/ExecutionContextObserverRegistry|null[0]
+    abstract fun registerObserver(eu.tintera.background.guard/ExecutionContextObserver) // eu.tintera.background.guard/ExecutionContextObserverRegistry.registerObserver|registerObserver(eu.tintera.background.guard.ExecutionContextObserver){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExecutionContextProvider { // eu.tintera.background.guard/ExecutionContextProvider|null[0]
+    abstract suspend fun acquire(): eu.tintera.background.guard/ExecutionContext // eu.tintera.background.guard/ExecutionContextProvider.acquire|acquire(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExecutionEnvironment : eu.tintera.background.guard/ExecutionContextObserverRegistry, eu.tintera.background.guard/ExecutionContextProvider, eu.tintera.background.guard/ExhaustibleObservable, eu.tintera.background.guard/MultiplexerObservable, eu.tintera.background.guard/PendingTokenObservable, eu.tintera.background.guard/TokenObservable, eu.tintera.background.guard/TokenProducerRegistry // eu.tintera.background.guard/ExecutionEnvironment|null[0]
+
+abstract interface eu.tintera.background.guard/Exhaustible { // eu.tintera.background.guard/Exhaustible|null[0]
+    abstract val isExhausted // eu.tintera.background.guard/Exhaustible.isExhausted|{}isExhausted[0]
+        abstract fun <get-isExhausted>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // eu.tintera.background.guard/Exhaustible.isExhausted.<get-isExhausted>|<get-isExhausted>(){}[0]
+    abstract val name // eu.tintera.background.guard/Exhaustible.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // eu.tintera.background.guard/Exhaustible.name.<get-name>|<get-name>(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/ExhaustibleObservable { // eu.tintera.background.guard/ExhaustibleObservable|null[0]
+    abstract val exhaustible // eu.tintera.background.guard/ExhaustibleObservable.exhaustible|{}exhaustible[0]
+        abstract fun <get-exhaustible>(): kotlinx.coroutines.flow/StateFlow<kotlin.collections/Set<eu.tintera.background.guard/Exhaustible>> // eu.tintera.background.guard/ExhaustibleObservable.exhaustible.<get-exhaustible>|<get-exhaustible>(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/MultiplexerObservable { // eu.tintera.background.guard/MultiplexerObservable|null[0]
+    abstract val state // eu.tintera.background.guard/MultiplexerObservable.state|{}state[0]
+        abstract fun <get-state>(): kotlinx.coroutines.flow/StateFlow<eu.tintera.background.guard/MultiplexerState> // eu.tintera.background.guard/MultiplexerObservable.state.<get-state>|<get-state>(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/PendingTokenObservable { // eu.tintera.background.guard/PendingTokenObservable|null[0]
+    abstract val pendingToken // eu.tintera.background.guard/PendingTokenObservable.pendingToken|{}pendingToken[0]
+        abstract fun <get-pendingToken>(): kotlinx.coroutines.flow/Flow<kotlin.collections/Set<eu.tintera.background.guard/Token>> // eu.tintera.background.guard/PendingTokenObservable.pendingToken.<get-pendingToken>|<get-pendingToken>(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/Token { // eu.tintera.background.guard/Token|null[0]
+    abstract val state // eu.tintera.background.guard/Token.state|{}state[0]
+        abstract fun <get-state>(): kotlinx.coroutines.flow/StateFlow<eu.tintera.background.guard/TokenState> // eu.tintera.background.guard/Token.state.<get-state>|<get-state>(){}[0]
+    abstract val tag // eu.tintera.background.guard/Token.tag|{}tag[0]
+        abstract fun <get-tag>(): kotlin/String // eu.tintera.background.guard/Token.tag.<get-tag>|<get-tag>(){}[0]
+
+    abstract fun markAsActive() // eu.tintera.background.guard/Token.markAsActive|markAsActive(){}[0]
+    abstract suspend fun release() // eu.tintera.background.guard/Token.release|release(){}[0]
+    open fun invokeOnPreCancel(kotlin/Function0<kotlin/Unit>): eu.tintera.background.guard/DisposableHandle // eu.tintera.background.guard/Token.invokeOnPreCancel|invokeOnPreCancel(kotlin.Function0<kotlin.Unit>){}[0]
+}
+
+abstract interface eu.tintera.background.guard/TokenObservable { // eu.tintera.background.guard/TokenObservable|null[0]
+    abstract val acquiredTokens // eu.tintera.background.guard/TokenObservable.acquiredTokens|{}acquiredTokens[0]
+        abstract fun <get-acquiredTokens>(): kotlinx.coroutines.flow/SharedFlow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/TokenObservable.acquiredTokens.<get-acquiredTokens>|<get-acquiredTokens>(){}[0]
+}
+
+abstract interface eu.tintera.background.guard/TokenProducerRegistry { // eu.tintera.background.guard/TokenProducerRegistry|null[0]
+    abstract fun registerProducer(eu.tintera.background.guard/TokenProducer) // eu.tintera.background.guard/TokenProducerRegistry.registerProducer|registerProducer(eu.tintera.background.guard.TokenProducer){}[0]
+}
+
+abstract class eu.tintera.background.guard/AbstractToken : eu.tintera.background.guard/Token { // eu.tintera.background.guard/AbstractToken|null[0]
+    constructor <init>() // eu.tintera.background.guard/AbstractToken.<init>|<init>(){}[0]
+
+    open val state // eu.tintera.background.guard/AbstractToken.state|{}state[0]
+        open fun <get-state>(): kotlinx.coroutines.flow/StateFlow<eu.tintera.background.guard/TokenState> // eu.tintera.background.guard/AbstractToken.state.<get-state>|<get-state>(){}[0]
+
+    abstract fun onCancel() // eu.tintera.background.guard/AbstractToken.onCancel|onCancel(){}[0]
+    abstract suspend fun onRelease() // eu.tintera.background.guard/AbstractToken.onRelease|onRelease(){}[0]
+    final fun finishWithCancel() // eu.tintera.background.guard/AbstractToken.finishWithCancel|finishWithCancel(){}[0]
+    open fun invokeOnPreCancel(kotlin/Function0<kotlin/Unit>): eu.tintera.background.guard/DisposableHandle // eu.tintera.background.guard/AbstractToken.invokeOnPreCancel|invokeOnPreCancel(kotlin.Function0<kotlin.Unit>){}[0]
+    open fun markAsActive() // eu.tintera.background.guard/AbstractToken.markAsActive|markAsActive(){}[0]
+    open suspend fun release() // eu.tintera.background.guard/AbstractToken.release|release(){}[0]
+}
+
+abstract class eu.tintera.background.guard/ExhaustibleTokenProducer : eu.tintera.background.guard/ExecutionContextObserver, eu.tintera.background.guard/Exhaustible, eu.tintera.background.guard/TokenProducer { // eu.tintera.background.guard/ExhaustibleTokenProducer|null[0]
+    constructor <init>(kotlin/String) // eu.tintera.background.guard/ExhaustibleTokenProducer.<init>|<init>(kotlin.String){}[0]
+
+    open val isExhausted // eu.tintera.background.guard/ExhaustibleTokenProducer.isExhausted|{}isExhausted[0]
+        open fun <get-isExhausted>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // eu.tintera.background.guard/ExhaustibleTokenProducer.isExhausted.<get-isExhausted>|<get-isExhausted>(){}[0]
+    open val name // eu.tintera.background.guard/ExhaustibleTokenProducer.name|{}name[0]
+        open fun <get-name>(): kotlin/String // eu.tintera.background.guard/ExhaustibleTokenProducer.name.<get-name>|<get-name>(){}[0]
+    open val providedObservers // eu.tintera.background.guard/ExhaustibleTokenProducer.providedObservers|{}providedObservers[0]
+        open fun <get-providedObservers>(): kotlin.collections/List<eu.tintera.background.guard/ExecutionContextObserver> // eu.tintera.background.guard/ExhaustibleTokenProducer.providedObservers.<get-providedObservers>|<get-providedObservers>(){}[0]
+
+    abstract suspend fun produce(): eu.tintera.background.guard/Token? // eu.tintera.background.guard/ExhaustibleTokenProducer.produce|produce(){}[0]
+    open fun onStarted() // eu.tintera.background.guard/ExhaustibleTokenProducer.onStarted|onStarted(){}[0]
+    open fun token(): kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/ExhaustibleTokenProducer.token|token(){}[0]
+}
+
+abstract class eu.tintera.background.guard/PendingTokenProducer : eu.tintera.background.guard/PendingTokenObservable, eu.tintera.background.guard/TokenProducer { // eu.tintera.background.guard/PendingTokenProducer|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope) // eu.tintera.background.guard/PendingTokenProducer.<init>|<init>(kotlinx.coroutines.CoroutineScope){}[0]
+
+    final val scope // eu.tintera.background.guard/PendingTokenProducer.scope|{}scope[0]
+        final fun <get-scope>(): kotlinx.coroutines/CoroutineScope // eu.tintera.background.guard/PendingTokenProducer.scope.<get-scope>|<get-scope>(){}[0]
+    open val pendingToken // eu.tintera.background.guard/PendingTokenProducer.pendingToken|{}pendingToken[0]
+        open fun <get-pendingToken>(): kotlinx.coroutines.flow/Flow<kotlin.collections/Set<eu.tintera.background.guard/Token>> // eu.tintera.background.guard/PendingTokenProducer.pendingToken.<get-pendingToken>|<get-pendingToken>(){}[0]
+
+    final fun produce(eu.tintera.background.guard/Token) // eu.tintera.background.guard/PendingTokenProducer.produce|produce(eu.tintera.background.guard.Token){}[0]
+    open fun token(): kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/PendingTokenProducer.token|token(){}[0]
+}
+
+final class eu.tintera.background.guard/ExecutionEnvironmentConfig { // eu.tintera.background.guard/ExecutionEnvironmentConfig|null[0]
+    constructor <init>(kotlin.time/Duration = ...) // eu.tintera.background.guard/ExecutionEnvironmentConfig.<init>|<init>(kotlin.time.Duration){}[0]
+
+    final val releaseDebounce // eu.tintera.background.guard/ExecutionEnvironmentConfig.releaseDebounce|{}releaseDebounce[0]
+        final fun <get-releaseDebounce>(): kotlin.time/Duration // eu.tintera.background.guard/ExecutionEnvironmentConfig.releaseDebounce.<get-releaseDebounce>|<get-releaseDebounce>(){}[0]
+
+    final fun component1(): kotlin.time/Duration // eu.tintera.background.guard/ExecutionEnvironmentConfig.component1|component1(){}[0]
+    final fun copy(kotlin.time/Duration = ...): eu.tintera.background.guard/ExecutionEnvironmentConfig // eu.tintera.background.guard/ExecutionEnvironmentConfig.copy|copy(kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.guard/ExecutionEnvironmentConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.guard/ExecutionEnvironmentConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.guard/ExecutionEnvironmentConfig.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.guard/MultiplexerState { // eu.tintera.background.guard/MultiplexerState|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Int = ...) // eu.tintera.background.guard/MultiplexerState.<init>|<init>(kotlin.Boolean;kotlin.Int;kotlin.Boolean;kotlin.Int){}[0]
+
+    final val activeTasksCount // eu.tintera.background.guard/MultiplexerState.activeTasksCount|{}activeTasksCount[0]
+        final fun <get-activeTasksCount>(): kotlin/Int // eu.tintera.background.guard/MultiplexerState.activeTasksCount.<get-activeTasksCount>|<get-activeTasksCount>(){}[0]
+    final val awaitingCount // eu.tintera.background.guard/MultiplexerState.awaitingCount|{}awaitingCount[0]
+        final fun <get-awaitingCount>(): kotlin/Int // eu.tintera.background.guard/MultiplexerState.awaitingCount.<get-awaitingCount>|<get-awaitingCount>(){}[0]
+    final val isDebouncing // eu.tintera.background.guard/MultiplexerState.isDebouncing|{}isDebouncing[0]
+        final fun <get-isDebouncing>(): kotlin/Boolean // eu.tintera.background.guard/MultiplexerState.isDebouncing.<get-isDebouncing>|<get-isDebouncing>(){}[0]
+    final val isSystemTokenHeld // eu.tintera.background.guard/MultiplexerState.isSystemTokenHeld|{}isSystemTokenHeld[0]
+        final fun <get-isSystemTokenHeld>(): kotlin/Boolean // eu.tintera.background.guard/MultiplexerState.isSystemTokenHeld.<get-isSystemTokenHeld>|<get-isSystemTokenHeld>(){}[0]
+
+    final fun component1(): kotlin/Boolean // eu.tintera.background.guard/MultiplexerState.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // eu.tintera.background.guard/MultiplexerState.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean // eu.tintera.background.guard/MultiplexerState.component3|component3(){}[0]
+    final fun component4(): kotlin/Int // eu.tintera.background.guard/MultiplexerState.component4|component4(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Int = ..., kotlin/Boolean = ..., kotlin/Int = ...): eu.tintera.background.guard/MultiplexerState // eu.tintera.background.guard/MultiplexerState.copy|copy(kotlin.Boolean;kotlin.Int;kotlin.Boolean;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.guard/MultiplexerState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.guard/MultiplexerState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.guard/MultiplexerState.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.guard/PlatformContext { // eu.tintera.background.guard/PlatformContext|null[0]
+    constructor <init>() // eu.tintera.background.guard/PlatformContext.<init>|<init>(){}[0]
+}
+
+final object eu.tintera.background.guard/ExecutionEnvironmentFactory { // eu.tintera.background.guard/ExecutionEnvironmentFactory|null[0]
+    final fun create(eu.tintera.background.guard/PlatformContext, kotlinx.coroutines/CoroutineScope, eu.tintera.background.guard/ExecutionEnvironmentConfig = ..., kotlin.collections/List<eu.tintera.background.guard/ExecutionContextObserver> = ..., kotlin.collections/List<eu.tintera.background.guard/TokenProducer> = ...): eu.tintera.background.guard/ExecutionEnvironment // eu.tintera.background.guard/ExecutionEnvironmentFactory.create|create(eu.tintera.background.guard.PlatformContext;kotlinx.coroutines.CoroutineScope;eu.tintera.background.guard.ExecutionEnvironmentConfig;kotlin.collections.List<eu.tintera.background.guard.ExecutionContextObserver>;kotlin.collections.List<eu.tintera.background.guard.TokenProducer>){}[0]
+    final fun create(kotlinx.coroutines/CoroutineScope, kotlin.collections/List<eu.tintera.background.guard/TokenProducer>, eu.tintera.background.guard/ExecutionEnvironmentConfig = ..., kotlin.collections/List<eu.tintera.background.guard/ExecutionContextObserver> = ..., kotlinx.coroutines/CoroutineDispatcher = ...): eu.tintera.background.guard/ExecutionEnvironment // eu.tintera.background.guard/ExecutionEnvironmentFactory.create|create(kotlinx.coroutines.CoroutineScope;kotlin.collections.List<eu.tintera.background.guard.TokenProducer>;eu.tintera.background.guard.ExecutionEnvironmentConfig;kotlin.collections.List<eu.tintera.background.guard.ExecutionContextObserver>;kotlinx.coroutines.CoroutineDispatcher){}[0]
+}
+
+final val eu.tintera.background.guard/isFinal // eu.tintera.background.guard/isFinal|@eu.tintera.background.guard.TokenState{}isFinal[0]
+    final fun (eu.tintera.background.guard/TokenState).<get-isFinal>(): kotlin/Boolean // eu.tintera.background.guard/isFinal.<get-isFinal>|<get-isFinal>@eu.tintera.background.guard.TokenState(){}[0]
+
+final fun (kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token>).eu.tintera.background.guard/autoReleasePrevious(): kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/autoReleasePrevious|autoReleasePrevious@kotlinx.coroutines.flow.Flow<eu.tintera.background.guard.Token>(){}[0]
+final fun (kotlinx.coroutines.flow/Flow<kotlin.collections/Set<eu.tintera.background.guard/Token>>).eu.tintera.background.guard/asEventStream(): kotlinx.coroutines.flow/Flow<eu.tintera.background.guard/Token> // eu.tintera.background.guard/asEventStream|asEventStream@kotlinx.coroutines.flow.Flow<kotlin.collections.Set<eu.tintera.background.guard.Token>>(){}[0]
+final fun eu.tintera.background.guard/defaultTokenProducer(eu.tintera.background.guard/PlatformContext, kotlinx.coroutines/CoroutineScope): eu.tintera.background.guard/TokenProducer // eu.tintera.background.guard/defaultTokenProducer|defaultTokenProducer(eu.tintera.background.guard.PlatformContext;kotlinx.coroutines.CoroutineScope){}[0]
+final suspend fun <#A: kotlin/Any?> (eu.tintera.background.guard/Token).eu.tintera.background.guard/use(kotlin.coroutines/SuspendFunction0<#A>): #A // eu.tintera.background.guard/use|use@eu.tintera.background.guard.Token(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
+final suspend inline fun (eu.tintera.background.guard/ExecutionContext).eu.tintera.background.guard/use(crossinline kotlin.coroutines/SuspendFunction1<eu.tintera.background.guard/ExecutionContext, kotlin/Unit>) // eu.tintera.background.guard/use|use@eu.tintera.background.guard.ExecutionContext(kotlin.coroutines.SuspendFunction1<eu.tintera.background.guard.ExecutionContext,kotlin.Unit>){}[0]
+final suspend inline fun (eu.tintera.background.guard/ExecutionContextProvider).eu.tintera.background.guard/invoke(crossinline kotlin.coroutines/SuspendFunction1<eu.tintera.background.guard/ExecutionContext, kotlin/Unit>) // eu.tintera.background.guard/invoke|invoke@eu.tintera.background.guard.ExecutionContextProvider(kotlin.coroutines.SuspendFunction1<eu.tintera.background.guard.ExecutionContext,kotlin.Unit>){}[0]
+
+// Targets: [ios]
+abstract class eu.tintera.background.guard/HkObserverQueryTokenProvider : eu.tintera.background.guard/PendingTokenProducer { // eu.tintera.background.guard/HkObserverQueryTokenProvider|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, platform.HealthKit/HKHealthStore, platform.HealthKit/HKSampleType, kotlin.time/Duration = ...) // eu.tintera.background.guard/HkObserverQueryTokenProvider.<init>|<init>(kotlinx.coroutines.CoroutineScope;platform.HealthKit.HKHealthStore;platform.HealthKit.HKSampleType;kotlin.time.Duration){}[0]
+
+    abstract fun onError(platform.Foundation/NSError) // eu.tintera.background.guard/HkObserverQueryTokenProvider.onError|onError(platform.Foundation.NSError){}[0]
+    final fun start() // eu.tintera.background.guard/HkObserverQueryTokenProvider.start|start(){}[0]
+}
+
+// Targets: [ios]
+final class eu.tintera.background.guard/HkToken : eu.tintera.background.guard/AbstractToken { // eu.tintera.background.guard/HkToken|null[0]
+    constructor <init>(platform.HealthKit/HKSampleType, kotlinx.coroutines/CoroutineScope, kotlin.time/Duration, kotlin/Function0<kotlin/Unit>) // eu.tintera.background.guard/HkToken.<init>|<init>(platform.HealthKit.HKSampleType;kotlinx.coroutines.CoroutineScope;kotlin.time.Duration;kotlin.Function0<kotlin.Unit>){}[0]
+
+    final val tag // eu.tintera.background.guard/HkToken.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // eu.tintera.background.guard/HkToken.tag.<get-tag>|<get-tag>(){}[0]
+    final val type // eu.tintera.background.guard/HkToken.type|{}type[0]
+        final fun <get-type>(): platform.HealthKit/HKSampleType // eu.tintera.background.guard/HkToken.type.<get-type>|<get-type>(){}[0]
+}

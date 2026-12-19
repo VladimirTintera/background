@@ -1,0 +1,16 @@
+public final class eu/tintera/background/tasks/koin/TagRegistration {
+	public fun <init> (Ljava/lang/String;Leu/tintera/background/tasks/serialization/TagSerializer;Lkotlin/reflect/KClass;)V
+	public final fun getIdentifier ()Ljava/lang/String;
+	public final fun getSerializer ()Leu/tintera/background/tasks/serialization/TagSerializer;
+	public final fun getType ()Lkotlin/reflect/KClass;
+}
+
+public final class eu/tintera/background/tasks/koin/TaskManagerBootstrapperKt {
+	public static final fun taskManagerBootstrapper (Lorg/koin/core/module/Module;Lkotlin/jvm/functions/Function0;)V
+	public static synthetic fun taskManagerBootstrapper$default (Lorg/koin/core/module/Module;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+}
+
+public final class eu/tintera/background/tasks/koin/TaskRegistrationInstaller {
+	public fun <init> (Leu/tintera/background/tasks/TaskRegistration;)V
+}
+

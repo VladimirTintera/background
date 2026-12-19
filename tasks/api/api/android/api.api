@@ -1,0 +1,468 @@
+public final class eu/tintera/background/tasks/BackoffCriteria {
+	public synthetic fun <init> (Leu/tintera/background/tasks/BackoffPolicy;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Leu/tintera/background/tasks/BackoffPolicy;
+	public final fun component2-UwyO8pc ()J
+	public final fun copy-HG0u8IE (Leu/tintera/background/tasks/BackoffPolicy;J)Leu/tintera/background/tasks/BackoffCriteria;
+	public static synthetic fun copy-HG0u8IE$default (Leu/tintera/background/tasks/BackoffCriteria;Leu/tintera/background/tasks/BackoffPolicy;JILjava/lang/Object;)Leu/tintera/background/tasks/BackoffCriteria;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackoffPolicy ()Leu/tintera/background/tasks/BackoffPolicy;
+	public final fun getDelay-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/BackoffPolicy : java/lang/Enum {
+	public static final field Exponential Leu/tintera/background/tasks/BackoffPolicy;
+	public static final field Linear Leu/tintera/background/tasks/BackoffPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/tasks/BackoffPolicy;
+	public static fun values ()[Leu/tintera/background/tasks/BackoffPolicy;
+}
+
+public final class eu/tintera/background/tasks/Constraints {
+	public static final field Companion Leu/tintera/background/tasks/Constraints$Companion;
+	public fun <init> ()V
+	public fun <init> (ZZ)V
+	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun copy (ZZ)Leu/tintera/background/tasks/Constraints;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/Constraints;ZZILjava/lang/Object;)Leu/tintera/background/tasks/Constraints;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRequiresDeviceIdle ()Z
+	public final fun getRequiresNetwork ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/Constraints$Companion {
+	public final fun getEMPTY ()Leu/tintera/background/tasks/Constraints;
+	public final fun getNETWORK_REQUIRED ()Leu/tintera/background/tasks/Constraints;
+}
+
+public final class eu/tintera/background/tasks/ExistingPeriodicTaskPolicy : java/lang/Enum {
+	public static final field Keep Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;
+	public static final field Replace Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;
+	public static fun values ()[Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;
+}
+
+public final class eu/tintera/background/tasks/ExistingTaskPolicy : java/lang/Enum {
+	public static final field Append Leu/tintera/background/tasks/ExistingTaskPolicy;
+	public static final field Keep Leu/tintera/background/tasks/ExistingTaskPolicy;
+	public static final field Replace Leu/tintera/background/tasks/ExistingTaskPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/tasks/ExistingTaskPolicy;
+	public static fun values ()[Leu/tintera/background/tasks/ExistingTaskPolicy;
+}
+
+public final class eu/tintera/background/tasks/ForegroundInfo {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;I)Leu/tintera/background/tasks/ForegroundInfo;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/ForegroundInfo;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IILjava/lang/Object;)Leu/tintera/background/tasks/ForegroundInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannelId ()Ljava/lang/String;
+	public final fun getChannelName ()Ljava/lang/String;
+	public final fun getNotificationIcon ()I
+	public final fun getNotificationId ()I
+	public final fun getNotificationTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class eu/tintera/background/tasks/InputTaskHandler : eu/tintera/background/tasks/TaskHandler {
+	public abstract fun run (Leu/tintera/background/tasks/InputTaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun run (Leu/tintera/background/tasks/TaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/tasks/InputTaskHandler$DefaultImpls {
+	public static fun run (Leu/tintera/background/tasks/InputTaskHandler;Leu/tintera/background/tasks/TaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/tasks/InputTaskScope {
+	public abstract fun getData ()Ljava/lang/Object;
+	public abstract fun getParents ()Ljava/util/List;
+	public abstract fun getRetryCount ()I
+	public abstract fun getTags ()Ljava/util/Set;
+	public abstract fun getTaskId ()Lkotlin/uuid/Uuid;
+	public abstract fun setForegroundInfo (Leu/tintera/background/tasks/ForegroundInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface annotation class eu/tintera/background/tasks/InternalTasksApi : java/lang/annotation/Annotation {
+}
+
+public final class eu/tintera/background/tasks/LabelTag : eu/tintera/background/tasks/Tag {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Leu/tintera/background/tasks/LabelTag;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/LabelTag;Ljava/lang/String;ILjava/lang/Object;)Leu/tintera/background/tasks/LabelTag;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLabel ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/ParentData {
+	public fun <init> (Lkotlin/uuid/Uuid;Ljava/lang/String;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/reflect/KClass;)V
+	public final fun component1 ()Lkotlin/uuid/Uuid;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Object;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Lkotlin/reflect/KClass;
+	public final fun copy (Lkotlin/uuid/Uuid;Ljava/lang/String;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/reflect/KClass;)Leu/tintera/background/tasks/ParentData;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/ParentData;Lkotlin/uuid/Uuid;Ljava/lang/String;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/reflect/KClass;ILjava/lang/Object;)Leu/tintera/background/tasks/ParentData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getFinishedAt ()Lkotlin/time/Instant;
+	public final fun getHandlerType ()Lkotlin/reflect/KClass;
+	public final fun getId ()Lkotlin/uuid/Uuid;
+	public final fun getIdentifier ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/ParentTaskNotFoundException : eu/tintera/background/tasks/TaskGraphException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public abstract interface class eu/tintera/background/tasks/Registry {
+	public abstract fun openRegistrationPhase ()Ljava/lang/AutoCloseable;
+	public abstract fun register (Leu/tintera/background/tasks/TaskRegistration;)V
+	public abstract fun registerTag (Ljava/lang/String;Lkotlin/reflect/KClass;Leu/tintera/background/tasks/serialization/TagSerializer;)V
+}
+
+public final class eu/tintera/background/tasks/RegistryKt {
+	public static final fun registering (Leu/tintera/background/tasks/Registry;Lkotlin/jvm/functions/Function0;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/tasks/SimpleTaskHandler : eu/tintera/background/tasks/TaskHandler {
+	public fun run (Leu/tintera/background/tasks/TaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun run (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/tasks/SimpleTaskHandler$DefaultImpls {
+	public static fun run (Leu/tintera/background/tasks/SimpleTaskHandler;Leu/tintera/background/tasks/TaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/tasks/SimpleTaskScope : eu/tintera/background/tasks/TaskScope {
+}
+
+public final class eu/tintera/background/tasks/State : java/lang/Enum {
+	public static final field Blocked Leu/tintera/background/tasks/State;
+	public static final field Cancelled Leu/tintera/background/tasks/State;
+	public static final field Enqueued Leu/tintera/background/tasks/State;
+	public static final field Failed Leu/tintera/background/tasks/State;
+	public static final field Running Leu/tintera/background/tasks/State;
+	public static final field Succeeded Leu/tintera/background/tasks/State;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/tasks/State;
+	public static fun values ()[Leu/tintera/background/tasks/State;
+}
+
+public abstract interface class eu/tintera/background/tasks/Tag {
+}
+
+public final class eu/tintera/background/tasks/TagKt {
+	public static final fun contains (Ljava/util/Set;Ljava/lang/String;)Z
+	public static final fun labels (Ljava/util/Set;)Ljava/util/List;
+	public static final fun tags (Lkotlin/jvm/functions/Function1;)Ljava/util/Set;
+}
+
+public final class eu/tintera/background/tasks/TagsBuilder {
+	public fun <init> ()V
+	public final fun build ()Ljava/util/Set;
+	public final fun label (Ljava/lang/String;)V
+	public final fun tag (Leu/tintera/background/tasks/Tag;)V
+}
+
+public final class eu/tintera/background/tasks/TaskContinuation {
+	public fun <init> (Leu/tintera/background/tasks/TaskRequest;Leu/tintera/background/tasks/TaskContinuation;)V
+	public synthetic fun <init> (Leu/tintera/background/tasks/TaskRequest;Leu/tintera/background/tasks/TaskContinuation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Leu/tintera/background/tasks/TaskContinuation;)V
+	public synthetic fun <init> (Ljava/util/List;Leu/tintera/background/tasks/TaskContinuation;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getNext ()Leu/tintera/background/tasks/TaskContinuation;
+	public final fun getTasks ()Ljava/util/List;
+}
+
+public final class eu/tintera/background/tasks/TaskContinuationKt {
+	public static final fun then (Leu/tintera/background/tasks/TaskContinuation;Leu/tintera/background/tasks/TaskRequest;)Leu/tintera/background/tasks/TaskContinuation;
+	public static final fun then (Leu/tintera/background/tasks/TaskContinuation;Ljava/util/List;)Leu/tintera/background/tasks/TaskContinuation;
+	public static final fun then (Leu/tintera/background/tasks/TaskRequest;Leu/tintera/background/tasks/TaskRequest;)Leu/tintera/background/tasks/TaskContinuation;
+	public static final fun then (Leu/tintera/background/tasks/TaskRequest;Ljava/util/List;)Leu/tintera/background/tasks/TaskContinuation;
+	public static final fun then (Ljava/util/List;Leu/tintera/background/tasks/TaskRequest;)Leu/tintera/background/tasks/TaskContinuation;
+}
+
+public class eu/tintera/background/tasks/TaskGraphException : java/lang/RuntimeException {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class eu/tintera/background/tasks/TaskHandler {
+	public abstract fun run (Leu/tintera/background/tasks/TaskScope;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/tasks/TaskInfo {
+	public fun <init> (Lkotlin/uuid/Uuid;Ljava/lang/String;Leu/tintera/background/tasks/State;Ljava/util/Set;ILjava/lang/Object;Lkotlin/time/Instant;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/time/Instant;)V
+	public final fun component1 ()Lkotlin/uuid/Uuid;
+	public final fun component10 ()Lkotlin/time/Instant;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Leu/tintera/background/tasks/State;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun component5 ()I
+	public final fun component6 ()Ljava/lang/Object;
+	public final fun component7 ()Lkotlin/time/Instant;
+	public final fun component8 ()Ljava/lang/Object;
+	public final fun component9 ()Lkotlin/time/Instant;
+	public final fun copy (Lkotlin/uuid/Uuid;Ljava/lang/String;Leu/tintera/background/tasks/State;Ljava/util/Set;ILjava/lang/Object;Lkotlin/time/Instant;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/time/Instant;)Leu/tintera/background/tasks/TaskInfo;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/TaskInfo;Lkotlin/uuid/Uuid;Ljava/lang/String;Leu/tintera/background/tasks/State;Ljava/util/Set;ILjava/lang/Object;Lkotlin/time/Instant;Ljava/lang/Object;Lkotlin/time/Instant;Lkotlin/time/Instant;ILjava/lang/Object;)Leu/tintera/background/tasks/TaskInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCreatedAt ()Lkotlin/time/Instant;
+	public final fun getFinishedAt ()Lkotlin/time/Instant;
+	public final fun getId ()Lkotlin/uuid/Uuid;
+	public final fun getIdentifier ()Ljava/lang/String;
+	public final fun getNextScheduledTime ()Lkotlin/time/Instant;
+	public final fun getOutputData ()Ljava/lang/Object;
+	public final fun getProgress ()Ljava/lang/Object;
+	public final fun getRunAttemptCount ()I
+	public final fun getState ()Leu/tintera/background/tasks/State;
+	public final fun getTags ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/TaskInfoQuery {
+	public fun <init> (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)V
+	public final fun component1 ()Ljava/util/Set;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)Leu/tintera/background/tasks/TaskInfoQuery;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/TaskInfoQuery;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Leu/tintera/background/tasks/TaskInfoQuery;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getIds ()Ljava/util/Set;
+	public final fun getStates ()Ljava/util/Set;
+	public final fun getTags ()Ljava/util/Set;
+	public final fun getUniqueNames ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/TaskInfoQueryBuilder {
+	public fun <init> ()V
+	public final fun addIds (Ljava/lang/Iterable;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addIds ([Lkotlin/uuid/Uuid;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addRawTags (Ljava/lang/Iterable;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addStates (Ljava/lang/Iterable;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addStates ([Leu/tintera/background/tasks/State;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addTags ([Leu/tintera/background/tasks/Tag;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addTags ([Ljava/lang/String;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addTypedTags (Ljava/lang/Iterable;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addUniqueNames (Ljava/lang/Iterable;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun addUniqueNames ([Ljava/lang/String;)Leu/tintera/background/tasks/TaskInfoQueryBuilder;
+	public final fun build ()Leu/tintera/background/tasks/TaskInfoQuery;
+}
+
+public abstract interface class eu/tintera/background/tasks/TaskLifecycleObserver {
+	public fun onCanceled (Lkotlin/uuid/Uuid;Ljava/lang/String;)V
+	public static synthetic fun onCanceled$default (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;Ljava/lang/String;ILjava/lang/Object;)V
+	public fun onCompleted (Lkotlin/uuid/Uuid;Leu/tintera/background/tasks/TaskResult;)V
+	public fun onPreconditionsFailed (Lkotlin/uuid/Uuid;)V
+	public fun onPreconditionsSucceeded (Lkotlin/uuid/Uuid;)V
+	public fun onStarted (Lkotlin/uuid/Uuid;)V
+	public fun onWaitingForPreconditions (Lkotlin/uuid/Uuid;)V
+}
+
+public final class eu/tintera/background/tasks/TaskLifecycleObserver$DefaultImpls {
+	public static fun onCanceled (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;Ljava/lang/String;)V
+	public static synthetic fun onCanceled$default (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;Ljava/lang/String;ILjava/lang/Object;)V
+	public static fun onCompleted (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;Leu/tintera/background/tasks/TaskResult;)V
+	public static fun onPreconditionsFailed (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;)V
+	public static fun onPreconditionsSucceeded (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;)V
+	public static fun onStarted (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;)V
+	public static fun onWaitingForPreconditions (Leu/tintera/background/tasks/TaskLifecycleObserver;Lkotlin/uuid/Uuid;)V
+}
+
+public abstract interface class eu/tintera/background/tasks/TaskManager {
+	public static final field Companion Leu/tintera/background/tasks/TaskManager$Companion;
+	public abstract fun cancelTaskById (Lkotlin/uuid/Uuid;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun cancelTasksByTag (Leu/tintera/background/tasks/Tag;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun cancelTasksByTag (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueueContinuation (Leu/tintera/background/tasks/TaskContinuation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueuePeriodicUniqueTask-WPwdCS8 (Leu/tintera/background/tasks/TaskRequest;JLjava/lang/String;Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun enqueuePeriodicUniqueTask-WPwdCS8$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskRequest;JLjava/lang/String;Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun enqueueTask (Leu/tintera/background/tasks/TaskRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun enqueueUniqueContinuation (Leu/tintera/background/tasks/TaskContinuation;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun enqueueUniqueContinuation$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskContinuation;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun enqueueUniqueTask (Leu/tintera/background/tasks/TaskRequest;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun enqueueUniqueTask$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskRequest;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun taskInfoById (Lkotlin/uuid/Uuid;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun taskInfos (Leu/tintera/background/tasks/TaskInfoQuery;)Lkotlinx/coroutines/flow/Flow;
+	public abstract fun taskInfosByTag (Ljava/lang/String;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/tasks/TaskManager$Companion {
+}
+
+public final class eu/tintera/background/tasks/TaskManager$DefaultImpls {
+	public static synthetic fun enqueuePeriodicUniqueTask-WPwdCS8$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskRequest;JLjava/lang/String;Leu/tintera/background/tasks/ExistingPeriodicTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun enqueueUniqueContinuation$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskContinuation;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun enqueueUniqueTask$default (Leu/tintera/background/tasks/TaskManager;Leu/tintera/background/tasks/TaskRequest;Ljava/lang/String;Leu/tintera/background/tasks/ExistingTaskPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/tasks/TaskManagerKt {
+	public static final fun taskInfos (Leu/tintera/background/tasks/TaskManager;Lkotlin/jvm/functions/Function1;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/tasks/TaskRegistration {
+	public fun <init> (Lkotlin/reflect/KClass;Ljava/lang/String;ILkotlin/jvm/functions/Function0;Leu/tintera/background/tasks/serialization/Serializer;Leu/tintera/background/tasks/serialization/Serializer;Leu/tintera/background/tasks/serialization/Serializer;Ljava/util/List;)V
+	public final fun getCurrentVersion ()I
+	public final fun getFactory ()Lkotlin/jvm/functions/Function0;
+	public final fun getIdentifier ()Ljava/lang/String;
+	public final fun getInputSerializer ()Leu/tintera/background/tasks/serialization/Serializer;
+	public final fun getMigrations ()Ljava/util/List;
+	public final fun getOutputSerializer ()Leu/tintera/background/tasks/serialization/Serializer;
+	public final fun getProgressSerializer ()Leu/tintera/background/tasks/serialization/Serializer;
+	public final fun getType ()Lkotlin/reflect/KClass;
+}
+
+public final class eu/tintera/background/tasks/TaskRequest {
+	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/Object;Leu/tintera/background/tasks/Constraints;Ljava/util/Set;Leu/tintera/background/tasks/BackoffCriteria;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;JLjava/lang/Object;Leu/tintera/background/tasks/Constraints;Ljava/util/Set;Leu/tintera/background/tasks/BackoffCriteria;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2-UwyO8pc ()J
+	public final fun component3 ()Ljava/lang/Object;
+	public final fun component4 ()Leu/tintera/background/tasks/Constraints;
+	public final fun component5 ()Ljava/util/Set;
+	public final fun component6 ()Leu/tintera/background/tasks/BackoffCriteria;
+	public final fun component7-UwyO8pc ()J
+	public final fun copy-w1iV6c0 (Ljava/lang/String;JLjava/lang/Object;Leu/tintera/background/tasks/Constraints;Ljava/util/Set;Leu/tintera/background/tasks/BackoffCriteria;J)Leu/tintera/background/tasks/TaskRequest;
+	public static synthetic fun copy-w1iV6c0$default (Leu/tintera/background/tasks/TaskRequest;Ljava/lang/String;JLjava/lang/Object;Leu/tintera/background/tasks/Constraints;Ljava/util/Set;Leu/tintera/background/tasks/BackoffCriteria;JILjava/lang/Object;)Leu/tintera/background/tasks/TaskRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBackoffCriteria ()Leu/tintera/background/tasks/BackoffCriteria;
+	public final fun getConstraints ()Leu/tintera/background/tasks/Constraints;
+	public final fun getData ()Ljava/lang/Object;
+	public final fun getIdentifier ()Ljava/lang/String;
+	public final fun getInitialDelay-UwyO8pc ()J
+	public final fun getKeepResultsForAtLeast-UwyO8pc ()J
+	public final fun getTags ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class eu/tintera/background/tasks/TaskResult {
+	public static final field Companion Leu/tintera/background/tasks/TaskResult$Companion;
+}
+
+public final class eu/tintera/background/tasks/TaskResult$Companion {
+	public final fun failure ()Leu/tintera/background/tasks/TaskResult$Failure;
+	public final fun retry ()Leu/tintera/background/tasks/TaskResult$Retry;
+	public final fun success (Ljava/lang/Object;)Leu/tintera/background/tasks/TaskResult$Success;
+}
+
+public final class eu/tintera/background/tasks/TaskResult$Failure : eu/tintera/background/tasks/TaskResult {
+	public static final field INSTANCE Leu/tintera/background/tasks/TaskResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/TaskResult$Retry : eu/tintera/background/tasks/TaskResult {
+	public static final field INSTANCE Leu/tintera/background/tasks/TaskResult$Retry;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/TaskResult$Success : eu/tintera/background/tasks/TaskResult {
+	public fun <init> (Ljava/lang/Object;)V
+	public final fun component1 ()Ljava/lang/Object;
+	public final fun copy (Ljava/lang/Object;)Leu/tintera/background/tasks/TaskResult$Success;
+	public static synthetic fun copy$default (Leu/tintera/background/tasks/TaskResult$Success;Ljava/lang/Object;ILjava/lang/Object;)Leu/tintera/background/tasks/TaskResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutputData ()Ljava/lang/Object;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class eu/tintera/background/tasks/TaskScope : eu/tintera/background/tasks/InputTaskScope {
+	public abstract fun setProgress (Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/tasks/TaskTypeMismatchException : eu/tintera/background/tasks/TaskGraphException {
+	public fun <init> (Ljava/lang/String;)V
+}
+
+public final class eu/tintera/background/tasks/TasksLogLevel : java/lang/Enum {
+	public static final field Debug Leu/tintera/background/tasks/TasksLogLevel;
+	public static final field Error Leu/tintera/background/tasks/TasksLogLevel;
+	public static final field Info Leu/tintera/background/tasks/TasksLogLevel;
+	public static final field Warning Leu/tintera/background/tasks/TasksLogLevel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/tasks/TasksLogLevel;
+	public static fun values ()[Leu/tintera/background/tasks/TasksLogLevel;
+}
+
+public abstract interface class eu/tintera/background/tasks/TasksLogger {
+	public abstract fun log (Leu/tintera/background/tasks/TasksLogLevel;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+}
+
+public final class eu/tintera/background/tasks/migrations/Migration {
+	public final fun getEndVersion ()I
+	public final fun getInputMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun getOutputMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun getProgressMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun getStartVersion ()I
+}
+
+public final class eu/tintera/background/tasks/migrations/MigrationBuilder {
+	public fun <init> (II)V
+	public final fun build ()Leu/tintera/background/tasks/migrations/Migration;
+	public final fun getInputMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun getOutputMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun getProgressMigrator ()Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun input (Leu/tintera/background/tasks/serialization/Serializer;Lkotlin/jvm/functions/Function1;)V
+	public final fun migrator (Leu/tintera/background/tasks/serialization/Serializer;Lkotlin/jvm/functions/Function1;)Leu/tintera/background/tasks/migrations/Migrator;
+	public final fun output (Leu/tintera/background/tasks/serialization/Serializer;Lkotlin/jvm/functions/Function1;)V
+	public final fun progress (Leu/tintera/background/tasks/serialization/Serializer;Lkotlin/jvm/functions/Function1;)V
+	public final fun setInputMigrator (Leu/tintera/background/tasks/migrations/Migrator;)V
+	public final fun setOutputMigrator (Leu/tintera/background/tasks/migrations/Migrator;)V
+	public final fun setProgressMigrator (Leu/tintera/background/tasks/migrations/Migrator;)V
+}
+
+public final class eu/tintera/background/tasks/migrations/MigrationBuilderKt {
+	public static final fun migration (IILkotlin/jvm/functions/Function1;)Leu/tintera/background/tasks/migrations/Migration;
+	public static final fun migration (Leu/tintera/background/tasks/migrations/MigrationsBuilder;IILkotlin/jvm/functions/Function1;)V
+	public static final fun migrations (Lkotlin/jvm/functions/Function1;)Ljava/util/List;
+}
+
+public abstract interface annotation class eu/tintera/background/tasks/migrations/MigrationDsl : java/lang/annotation/Annotation {
+}
+
+public final class eu/tintera/background/tasks/migrations/MigrationsBuilder {
+	public fun <init> ()V
+	public final fun add (Leu/tintera/background/tasks/migrations/Migration;)V
+	public final fun build ()Ljava/util/List;
+}
+
+public final class eu/tintera/background/tasks/migrations/Migrator {
+	public fun <init> (Leu/tintera/background/tasks/serialization/Serializer;Lkotlin/jvm/functions/Function1;)V
+	public final fun getFromSerializer ()Leu/tintera/background/tasks/serialization/Serializer;
+	public final fun getMigrationBlock ()Lkotlin/jvm/functions/Function1;
+}
+
+public abstract interface class eu/tintera/background/tasks/serialization/Serializer {
+	public abstract fun decodeFromBytes ([B)Ljava/lang/Object;
+	public abstract fun encodeToBytes (Ljava/lang/Object;)[B
+}
+
+public abstract interface class eu/tintera/background/tasks/serialization/TagSerializer {
+	public abstract fun decodeFromStringOrNull (Ljava/lang/String;)Leu/tintera/background/tasks/Tag;
+	public abstract fun encodeToString (Leu/tintera/background/tasks/Tag;)Ljava/lang/String;
+}
+

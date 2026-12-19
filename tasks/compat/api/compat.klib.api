@@ -1,0 +1,29 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background.tasks:compat>
+final class eu.tintera.background.tasks.compat/Data { // eu.tintera.background.tasks.compat/Data|null[0]
+    final val map // eu.tintera.background.tasks.compat/Data.map|{}map[0]
+        final fun <get-map>(): kotlin.collections/Map<kotlin/String, kotlin/Any> // eu.tintera.background.tasks.compat/Data.map.<get-map>|<get-map>(){}[0]
+
+    final fun empty(): kotlin/Boolean // eu.tintera.background.tasks.compat/Data.empty|empty(){}[0]
+    final fun getBoolean(kotlin/String): kotlin/Boolean? // eu.tintera.background.tasks.compat/Data.getBoolean|getBoolean(kotlin.String){}[0]
+    final fun getInt(kotlin/String): kotlin/Int? // eu.tintera.background.tasks.compat/Data.getInt|getInt(kotlin.String){}[0]
+    final fun getLong(kotlin/String): kotlin/Long? // eu.tintera.background.tasks.compat/Data.getLong|getLong(kotlin.String){}[0]
+    final fun getString(kotlin/String): kotlin/String? // eu.tintera.background.tasks.compat/Data.getString|getString(kotlin.String){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks.compat/Data.toString|toString(){}[0]
+    final fun values(): kotlin.collections/List<kotlin/Any> // eu.tintera.background.tasks.compat/Data.values|values(){}[0]
+
+    final object Companion { // eu.tintera.background.tasks.compat/Data.Companion|null[0]
+        final val EMPTY // eu.tintera.background.tasks.compat/Data.Companion.EMPTY|{}EMPTY[0]
+            final fun <get-EMPTY>(): eu.tintera.background.tasks.compat/Data // eu.tintera.background.tasks.compat/Data.Companion.EMPTY.<get-EMPTY>|<get-EMPTY>(){}[0]
+    }
+}
+
+final fun (eu.tintera.background.tasks/TaskResult.Companion).eu.tintera.background.tasks.compat/success(eu.tintera.background.tasks.compat/Data = ...): eu.tintera.background.tasks/TaskResult.Success<eu.tintera.background.tasks.compat/Data> // eu.tintera.background.tasks.compat/success|success@eu.tintera.background.tasks.TaskResult.Companion(eu.tintera.background.tasks.compat.Data){}[0]
+final fun eu.tintera.background.tasks.compat/taskDataOf(kotlin/Array<out kotlin/Pair<kotlin/String, kotlin/Any?>>...): eu.tintera.background.tasks.compat/Data // eu.tintera.background.tasks.compat/taskDataOf|taskDataOf(kotlin.Array<out|kotlin.Pair<kotlin.String,kotlin.Any?>>...){}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/TaskHandler<eu.tintera.background.tasks.compat/Data, *, *>> eu.tintera.background.tasks.compat/taskRequest(kotlin/String, eu.tintera.background.tasks.compat/Data = ..., kotlin.time/Duration = ..., eu.tintera.background.tasks/Constraints = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., eu.tintera.background.tasks/BackoffCriteria? = ..., kotlin.time/Duration = ...): eu.tintera.background.tasks/TaskRequest<eu.tintera.background.tasks.compat/Data> // eu.tintera.background.tasks.compat/taskRequest|taskRequest(kotlin.String;eu.tintera.background.tasks.compat.Data;kotlin.time.Duration;eu.tintera.background.tasks.Constraints;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;eu.tintera.background.tasks.BackoffCriteria?;kotlin.time.Duration){0§<eu.tintera.background.tasks.TaskHandler<eu.tintera.background.tasks.compat.Data,*,*>>}[0]

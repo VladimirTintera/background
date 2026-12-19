@@ -1,0 +1,31 @@
+public final class eu/tintera/background/tasks/TaskManagerConfiguration {
+	public synthetic fun <init> (Landroid/content/Context;JLkotlin/jvm/functions/Function1;Landroidx/sqlite/SQLiteDriver;Ljava/lang/String;Ljava/lang/String;ZJLeu/tintera/background/guard/ExecutionEnvironment;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroid/content/Context;JLkotlin/jvm/functions/Function1;Landroidx/sqlite/SQLiteDriver;Ljava/lang/String;Ljava/lang/String;ZJLeu/tintera/background/guard/ExecutionEnvironment;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllowDestructiveMigration ()Z
+	public final fun getCompatTransformation ()Lkotlin/jvm/functions/Function1;
+	public final fun getContext ()Landroid/content/Context;
+	public final fun getDatabaseDirectory ()Ljava/lang/String;
+	public final fun getDatabaseName ()Ljava/lang/String;
+	public final fun getExecutionContextReleaseDebounce-UwyO8pc ()J
+	public final fun getExecutionEnvironment ()Leu/tintera/background/guard/ExecutionEnvironment;
+	public final fun getRegistryWarmupTimeout-UwyO8pc ()J
+	public final fun getSqLiteDriver ()Landroidx/sqlite/SQLiteDriver;
+}
+
+public final class eu/tintera/background/tasks/Tasks {
+	public static final field INSTANCE Leu/tintera/background/tasks/Tasks;
+	public final fun getExecutionEnvironment ()Leu/tintera/background/guard/ExecutionEnvironment;
+	public final fun getRegistry ()Leu/tintera/background/tasks/Registry;
+	public final fun getTaskManager ()Leu/tintera/background/tasks/TaskManager;
+}
+
+public final class eu/tintera/background/tasks/TasksInitializer : eu/tintera/background/tasks/runtime/TasksInitializerBase {
+	public static final field INSTANCE Leu/tintera/background/tasks/TasksInitializer;
+	public final fun initialize (Leu/tintera/background/tasks/TaskManagerConfiguration;Ljava/util/List;Ljava/util/List;)Leu/tintera/background/tasks/TaskManager;
+	public static synthetic fun initialize$default (Leu/tintera/background/tasks/TasksInitializer;Leu/tintera/background/tasks/TaskManagerConfiguration;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leu/tintera/background/tasks/TaskManager;
+}
+
+public abstract class eu/tintera/background/tasks/runtime/TasksInitializerBase {
+	public fun <init> ()V
+}
+

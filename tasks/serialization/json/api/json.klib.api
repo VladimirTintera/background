@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background.tasks.serialization:json>
+final fun <#A: kotlin/Any> eu.tintera.background.tasks/jsonSerializer(kotlinx.serialization/KSerializer<#A>): eu.tintera.background.tasks.serialization/Serializer<#A> // eu.tintera.background.tasks/jsonSerializer|jsonSerializer(kotlinx.serialization.KSerializer<0:0>){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any, #B: reified kotlin/Any, #C: reified kotlin/Any> (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/register(kotlin/String, kotlin/Int = ..., kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> = ..., noinline kotlin/Function0<eu.tintera.background.tasks/TaskHandler<#A, #B, #C>>) // eu.tintera.background.tasks/register|register@eu.tintera.background.tasks.Registry(kotlin.String;kotlin.Int;kotlin.collections.List<eu.tintera.background.tasks.migrations.Migration>;kotlin.Function0<eu.tintera.background.tasks.TaskHandler<0:0,0:1,0:2>>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> eu.tintera.background.tasks/jsonSerializer(): eu.tintera.background.tasks.serialization/Serializer<#A> // eu.tintera.background.tasks/jsonSerializer|jsonSerializer(){0§<kotlin.Any>}[0]

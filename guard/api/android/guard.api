@@ -1,0 +1,202 @@
+public abstract class eu/tintera/background/guard/AbstractToken : eu/tintera/background/guard/Token {
+	public fun <init> ()V
+	protected final fun finishWithCancel ()V
+	public fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun invokeOnPreCancel (Lkotlin/jvm/functions/Function0;)Leu/tintera/background/guard/DisposableHandle;
+	public fun markAsActive ()V
+	protected abstract fun onCancel ()V
+	protected abstract fun onRelease (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/guard/AutoReleasePreviousKt {
+	public static final fun autoReleasePrevious (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class eu/tintera/background/guard/DisposableHandle {
+	public abstract fun dispose ()V
+}
+
+public abstract interface class eu/tintera/background/guard/ExecutionContext {
+	public abstract fun isExpired ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/guard/ExecutionContextKt {
+	public static final fun use (Leu/tintera/background/guard/ExecutionContext;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/guard/ExecutionContextObserver {
+	public fun onPreCancel ()V
+	public fun onPreRelease (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun onStarted ()V
+}
+
+public final class eu/tintera/background/guard/ExecutionContextObserver$DefaultImpls {
+	public static fun onPreCancel (Leu/tintera/background/guard/ExecutionContextObserver;)V
+	public static fun onPreRelease (Leu/tintera/background/guard/ExecutionContextObserver;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static fun onStarted (Leu/tintera/background/guard/ExecutionContextObserver;)V
+}
+
+public abstract interface class eu/tintera/background/guard/ExecutionContextObserverRegistry {
+	public abstract fun registerObserver (Leu/tintera/background/guard/ExecutionContextObserver;)V
+}
+
+public abstract interface class eu/tintera/background/guard/ExecutionContextProvider {
+	public abstract fun acquire (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/guard/ExecutionContextProviderKt {
+	public static final fun invoke (Leu/tintera/background/guard/ExecutionContextProvider;Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/guard/ExecutionEnvironment : eu/tintera/background/guard/ExecutionContextObserverRegistry, eu/tintera/background/guard/ExecutionContextProvider, eu/tintera/background/guard/ExhaustibleObservable, eu/tintera/background/guard/MultiplexerObservable, eu/tintera/background/guard/PendingTokenObservable, eu/tintera/background/guard/TokenObservable, eu/tintera/background/guard/TokenProducerRegistry {
+}
+
+public final class eu/tintera/background/guard/ExecutionEnvironmentConfig {
+	public fun <init> ()V
+	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-UwyO8pc ()J
+	public final fun copy-LRDsOJo (J)Leu/tintera/background/guard/ExecutionEnvironmentConfig;
+	public static synthetic fun copy-LRDsOJo$default (Leu/tintera/background/guard/ExecutionEnvironmentConfig;JILjava/lang/Object;)Leu/tintera/background/guard/ExecutionEnvironmentConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReleaseDebounce-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/guard/ExecutionEnvironmentFactory {
+	public static final field INSTANCE Leu/tintera/background/guard/ExecutionEnvironmentFactory;
+	public final fun create (Leu/tintera/background/guard/PlatformContext;Lkotlinx/coroutines/CoroutineScope;Leu/tintera/background/guard/ExecutionEnvironmentConfig;Ljava/util/List;Ljava/util/List;)Leu/tintera/background/guard/ExecutionEnvironment;
+	public final fun create (Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Leu/tintera/background/guard/ExecutionEnvironmentConfig;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;)Leu/tintera/background/guard/ExecutionEnvironment;
+	public static synthetic fun create$default (Leu/tintera/background/guard/ExecutionEnvironmentFactory;Leu/tintera/background/guard/PlatformContext;Lkotlinx/coroutines/CoroutineScope;Leu/tintera/background/guard/ExecutionEnvironmentConfig;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Leu/tintera/background/guard/ExecutionEnvironment;
+	public static synthetic fun create$default (Leu/tintera/background/guard/ExecutionEnvironmentFactory;Lkotlinx/coroutines/CoroutineScope;Ljava/util/List;Leu/tintera/background/guard/ExecutionEnvironmentConfig;Ljava/util/List;Lkotlinx/coroutines/CoroutineDispatcher;ILjava/lang/Object;)Leu/tintera/background/guard/ExecutionEnvironment;
+}
+
+public final class eu/tintera/background/guard/ExecutionEnvironmentFactoryKt {
+	public static final fun defaultTokenProducer (Leu/tintera/background/guard/PlatformContext;Lkotlinx/coroutines/CoroutineScope;)Leu/tintera/background/guard/TokenProducer;
+}
+
+public abstract interface class eu/tintera/background/guard/Exhaustible {
+	public abstract fun getName ()Ljava/lang/String;
+	public abstract fun isExhausted ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public abstract interface class eu/tintera/background/guard/ExhaustibleObservable {
+	public abstract fun getExhaustible ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public abstract class eu/tintera/background/guard/ExhaustibleTokenProducer : eu/tintera/background/guard/ExecutionContextObserver, eu/tintera/background/guard/Exhaustible, eu/tintera/background/guard/TokenProducer {
+	public fun <init> (Ljava/lang/String;)V
+	public fun getName ()Ljava/lang/String;
+	public fun getProvidedObservers ()Ljava/util/List;
+	public fun isExhausted ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun onPreCancel ()V
+	public fun onPreRelease (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun onStarted ()V
+	public abstract fun produce (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun token ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/guard/ForegroundServiceTokenProducer : eu/tintera/background/guard/TokenProducer {
+	public fun <init> (Landroid/content/Context;Ljava/lang/Class;Lkotlinx/coroutines/flow/StateFlow;)V
+	public fun getProvidedObservers ()Ljava/util/List;
+	public fun token ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract interface class eu/tintera/background/guard/MultiplexerObservable {
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public final class eu/tintera/background/guard/MultiplexerState {
+	public fun <init> ()V
+	public fun <init> (ZIZI)V
+	public synthetic fun <init> (ZIZIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()I
+	public final fun component3 ()Z
+	public final fun component4 ()I
+	public final fun copy (ZIZI)Leu/tintera/background/guard/MultiplexerState;
+	public static synthetic fun copy$default (Leu/tintera/background/guard/MultiplexerState;ZIZIILjava/lang/Object;)Leu/tintera/background/guard/MultiplexerState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveTasksCount ()I
+	public final fun getAwaitingCount ()I
+	public fun hashCode ()I
+	public final fun isDebouncing ()Z
+	public final fun isSystemTokenHeld ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/guard/ObserveAppBackgroundState_androidKt {
+	public static final fun observeAppBackgroundState (Lkotlinx/coroutines/CoroutineScope;)Lkotlinx/coroutines/flow/StateFlow;
+}
+
+public abstract interface class eu/tintera/background/guard/PendingTokenObservable {
+	public abstract fun getPendingToken ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/guard/PendingTokenObservableKt {
+	public static final fun asEventStream (Lkotlinx/coroutines/flow/Flow;)Lkotlinx/coroutines/flow/Flow;
+}
+
+public abstract class eu/tintera/background/guard/PendingTokenProducer : eu/tintera/background/guard/PendingTokenObservable, eu/tintera/background/guard/TokenProducer {
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;)V
+	public fun getPendingToken ()Lkotlinx/coroutines/flow/Flow;
+	public fun getProvidedObservers ()Ljava/util/List;
+	protected final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	protected final fun produce (Leu/tintera/background/guard/Token;)V
+	public fun token ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/guard/PlatformContext {
+	public synthetic fun <init> (Landroid/content/Context;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Landroid/content/Context;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getContext ()Landroid/content/Context;
+	public final fun getWakelockTimeout-UwyO8pc ()J
+}
+
+public abstract interface class eu/tintera/background/guard/Token {
+	public abstract fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public abstract fun getTag ()Ljava/lang/String;
+	public fun invokeOnPreCancel (Lkotlin/jvm/functions/Function0;)Leu/tintera/background/guard/DisposableHandle;
+	public abstract fun markAsActive ()V
+	public abstract fun release (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class eu/tintera/background/guard/Token$DefaultImpls {
+	public static fun invokeOnPreCancel (Leu/tintera/background/guard/Token;Lkotlin/jvm/functions/Function0;)Leu/tintera/background/guard/DisposableHandle;
+}
+
+public final class eu/tintera/background/guard/TokenKt {
+	public static final fun isFinal (Leu/tintera/background/guard/TokenState;)Z
+	public static final fun use (Leu/tintera/background/guard/Token;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class eu/tintera/background/guard/TokenObservable {
+	public abstract fun getAcquiredTokens ()Lkotlinx/coroutines/flow/SharedFlow;
+}
+
+public abstract interface class eu/tintera/background/guard/TokenProducer {
+	public fun getProvidedObservers ()Ljava/util/List;
+	public abstract fun token ()Lkotlinx/coroutines/flow/Flow;
+}
+
+public final class eu/tintera/background/guard/TokenProducer$DefaultImpls {
+	public static fun getProvidedObservers (Leu/tintera/background/guard/TokenProducer;)Ljava/util/List;
+}
+
+public abstract interface class eu/tintera/background/guard/TokenProducerRegistry {
+	public abstract fun registerProducer (Leu/tintera/background/guard/TokenProducer;)V
+}
+
+public final class eu/tintera/background/guard/TokenState : java/lang/Enum {
+	public static final field ACTIVE Leu/tintera/background/guard/TokenState;
+	public static final field CANCELLED Leu/tintera/background/guard/TokenState;
+	public static final field INITIATED Leu/tintera/background/guard/TokenState;
+	public static final field RELEASED Leu/tintera/background/guard/TokenState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/tintera/background/guard/TokenState;
+	public static fun values ()[Leu/tintera/background/guard/TokenState;
+}
+

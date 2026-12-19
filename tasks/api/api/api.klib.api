@@ -1,0 +1,534 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background.tasks:api>
+open annotation class eu.tintera.background.tasks.migrations/MigrationDsl : kotlin/Annotation { // eu.tintera.background.tasks.migrations/MigrationDsl|null[0]
+    constructor <init>() // eu.tintera.background.tasks.migrations/MigrationDsl.<init>|<init>(){}[0]
+}
+
+open annotation class eu.tintera.background.tasks/InternalTasksApi : kotlin/Annotation { // eu.tintera.background.tasks/InternalTasksApi|null[0]
+    constructor <init>() // eu.tintera.background.tasks/InternalTasksApi.<init>|<init>(){}[0]
+}
+
+final enum class eu.tintera.background.tasks/BackoffPolicy : kotlin/Enum<eu.tintera.background.tasks/BackoffPolicy> { // eu.tintera.background.tasks/BackoffPolicy|null[0]
+    enum entry Exponential // eu.tintera.background.tasks/BackoffPolicy.Exponential|null[0]
+    enum entry Linear // eu.tintera.background.tasks/BackoffPolicy.Linear|null[0]
+
+    final val entries // eu.tintera.background.tasks/BackoffPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.tasks/BackoffPolicy> // eu.tintera.background.tasks/BackoffPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.tasks/BackoffPolicy // eu.tintera.background.tasks/BackoffPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.tasks/BackoffPolicy> // eu.tintera.background.tasks/BackoffPolicy.values|values#static(){}[0]
+}
+
+final enum class eu.tintera.background.tasks/ExistingPeriodicTaskPolicy : kotlin/Enum<eu.tintera.background.tasks/ExistingPeriodicTaskPolicy> { // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy|null[0]
+    enum entry Keep // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.Keep|null[0]
+    enum entry Replace // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.Replace|null[0]
+
+    final val entries // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.tasks/ExistingPeriodicTaskPolicy> // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.tasks/ExistingPeriodicTaskPolicy // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.tasks/ExistingPeriodicTaskPolicy> // eu.tintera.background.tasks/ExistingPeriodicTaskPolicy.values|values#static(){}[0]
+}
+
+final enum class eu.tintera.background.tasks/ExistingTaskPolicy : kotlin/Enum<eu.tintera.background.tasks/ExistingTaskPolicy> { // eu.tintera.background.tasks/ExistingTaskPolicy|null[0]
+    enum entry Append // eu.tintera.background.tasks/ExistingTaskPolicy.Append|null[0]
+    enum entry Keep // eu.tintera.background.tasks/ExistingTaskPolicy.Keep|null[0]
+    enum entry Replace // eu.tintera.background.tasks/ExistingTaskPolicy.Replace|null[0]
+
+    final val entries // eu.tintera.background.tasks/ExistingTaskPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.tasks/ExistingTaskPolicy> // eu.tintera.background.tasks/ExistingTaskPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.tasks/ExistingTaskPolicy // eu.tintera.background.tasks/ExistingTaskPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.tasks/ExistingTaskPolicy> // eu.tintera.background.tasks/ExistingTaskPolicy.values|values#static(){}[0]
+}
+
+final enum class eu.tintera.background.tasks/State : kotlin/Enum<eu.tintera.background.tasks/State> { // eu.tintera.background.tasks/State|null[0]
+    enum entry Blocked // eu.tintera.background.tasks/State.Blocked|null[0]
+    enum entry Cancelled // eu.tintera.background.tasks/State.Cancelled|null[0]
+    enum entry Enqueued // eu.tintera.background.tasks/State.Enqueued|null[0]
+    enum entry Failed // eu.tintera.background.tasks/State.Failed|null[0]
+    enum entry Running // eu.tintera.background.tasks/State.Running|null[0]
+    enum entry Succeeded // eu.tintera.background.tasks/State.Succeeded|null[0]
+
+    final val entries // eu.tintera.background.tasks/State.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.tasks/State> // eu.tintera.background.tasks/State.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.tasks/State // eu.tintera.background.tasks/State.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.tasks/State> // eu.tintera.background.tasks/State.values|values#static(){}[0]
+}
+
+final enum class eu.tintera.background.tasks/TasksLogLevel : kotlin/Enum<eu.tintera.background.tasks/TasksLogLevel> { // eu.tintera.background.tasks/TasksLogLevel|null[0]
+    enum entry Debug // eu.tintera.background.tasks/TasksLogLevel.Debug|null[0]
+    enum entry Error // eu.tintera.background.tasks/TasksLogLevel.Error|null[0]
+    enum entry Info // eu.tintera.background.tasks/TasksLogLevel.Info|null[0]
+    enum entry Warning // eu.tintera.background.tasks/TasksLogLevel.Warning|null[0]
+
+    final val entries // eu.tintera.background.tasks/TasksLogLevel.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.tintera.background.tasks/TasksLogLevel> // eu.tintera.background.tasks/TasksLogLevel.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.tintera.background.tasks/TasksLogLevel // eu.tintera.background.tasks/TasksLogLevel.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.tintera.background.tasks/TasksLogLevel> // eu.tintera.background.tasks/TasksLogLevel.values|values#static(){}[0]
+}
+
+abstract fun interface <#A: kotlin/Any, #B: kotlin/Any, #C: kotlin/Any> eu.tintera.background.tasks/TaskHandler { // eu.tintera.background.tasks/TaskHandler|null[0]
+    abstract suspend fun (eu.tintera.background.tasks/TaskScope<#A, #C>).run(): eu.tintera.background.tasks/TaskResult<#B> // eu.tintera.background.tasks/TaskHandler.run|run@eu.tintera.background.tasks.TaskScope<1:0,1:2>(){}[0]
+}
+
+abstract fun interface <#A: kotlin/Any> eu.tintera.background.tasks/InputTaskHandler : eu.tintera.background.tasks/TaskHandler<#A, kotlin/Unit, kotlin/Unit> { // eu.tintera.background.tasks/InputTaskHandler|null[0]
+    abstract suspend fun (eu.tintera.background.tasks/InputTaskScope<#A>).run(): eu.tintera.background.tasks/TaskResult<kotlin/Unit> // eu.tintera.background.tasks/InputTaskHandler.run|run@eu.tintera.background.tasks.InputTaskScope<1:0>(){}[0]
+    open suspend fun (eu.tintera.background.tasks/TaskScope<#A, kotlin/Unit>).run(): eu.tintera.background.tasks/TaskResult<kotlin/Unit> // eu.tintera.background.tasks/InputTaskHandler.run|run@eu.tintera.background.tasks.TaskScope<1:0,kotlin.Unit>(){}[0]
+}
+
+abstract fun interface eu.tintera.background.tasks/SimpleTaskHandler : eu.tintera.background.tasks/TaskHandler<kotlin/Unit, kotlin/Unit, kotlin/Unit> { // eu.tintera.background.tasks/SimpleTaskHandler|null[0]
+    abstract suspend fun run(): eu.tintera.background.tasks/TaskResult<kotlin/Unit> // eu.tintera.background.tasks/SimpleTaskHandler.run|run(){}[0]
+    open suspend fun (eu.tintera.background.tasks/TaskScope<kotlin/Unit, kotlin/Unit>).run(): eu.tintera.background.tasks/TaskResult<kotlin/Unit> // eu.tintera.background.tasks/SimpleTaskHandler.run|run@eu.tintera.background.tasks.TaskScope<kotlin.Unit,kotlin.Unit>(){}[0]
+}
+
+abstract fun interface eu.tintera.background.tasks/TasksLogger { // eu.tintera.background.tasks/TasksLogger|null[0]
+    abstract fun log(eu.tintera.background.tasks/TasksLogLevel, kotlin/String, kotlin/String, kotlin/Throwable?) // eu.tintera.background.tasks/TasksLogger.log|log(eu.tintera.background.tasks.TasksLogLevel;kotlin.String;kotlin.String;kotlin.Throwable?){}[0]
+}
+
+abstract interface <#A: eu.tintera.background.tasks/Tag> eu.tintera.background.tasks.serialization/TagSerializer { // eu.tintera.background.tasks.serialization/TagSerializer|null[0]
+    abstract fun decodeFromStringOrNull(kotlin/String): #A? // eu.tintera.background.tasks.serialization/TagSerializer.decodeFromStringOrNull|decodeFromStringOrNull(kotlin.String){}[0]
+    abstract fun encodeToString(#A): kotlin/String // eu.tintera.background.tasks.serialization/TagSerializer.encodeToString|encodeToString(1:0){}[0]
+}
+
+abstract interface <#A: kotlin/Any, #B: kotlin/Any> eu.tintera.background.tasks/TaskScope : eu.tintera.background.tasks/InputTaskScope<#A> { // eu.tintera.background.tasks/TaskScope|null[0]
+    abstract suspend fun setProgress(#B) // eu.tintera.background.tasks/TaskScope.setProgress|setProgress(1:1){}[0]
+}
+
+abstract interface <#A: kotlin/Any> eu.tintera.background.tasks/InputTaskScope { // eu.tintera.background.tasks/InputTaskScope|null[0]
+    abstract val data // eu.tintera.background.tasks/InputTaskScope.data|{}data[0]
+        abstract fun <get-data>(): #A // eu.tintera.background.tasks/InputTaskScope.data.<get-data>|<get-data>(){}[0]
+    abstract val parents // eu.tintera.background.tasks/InputTaskScope.parents|{}parents[0]
+        abstract fun <get-parents>(): kotlin.collections/List<eu.tintera.background.tasks/ParentData> // eu.tintera.background.tasks/InputTaskScope.parents.<get-parents>|<get-parents>(){}[0]
+    abstract val retryCount // eu.tintera.background.tasks/InputTaskScope.retryCount|{}retryCount[0]
+        abstract fun <get-retryCount>(): kotlin/Int // eu.tintera.background.tasks/InputTaskScope.retryCount.<get-retryCount>|<get-retryCount>(){}[0]
+    abstract val tags // eu.tintera.background.tasks/InputTaskScope.tags|{}tags[0]
+        abstract fun <get-tags>(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/InputTaskScope.tags.<get-tags>|<get-tags>(){}[0]
+    abstract val taskId // eu.tintera.background.tasks/InputTaskScope.taskId|{}taskId[0]
+        abstract fun <get-taskId>(): kotlin.uuid/Uuid // eu.tintera.background.tasks/InputTaskScope.taskId.<get-taskId>|<get-taskId>(){}[0]
+
+    abstract suspend fun setForegroundInfo(eu.tintera.background.tasks/ForegroundInfo): kotlin/Boolean // eu.tintera.background.tasks/InputTaskScope.setForegroundInfo|setForegroundInfo(eu.tintera.background.tasks.ForegroundInfo){}[0]
+}
+
+abstract interface <#A: kotlin/Any?> eu.tintera.background.tasks.serialization/Serializer { // eu.tintera.background.tasks.serialization/Serializer|null[0]
+    abstract fun decodeFromBytes(kotlin/ByteArray): #A // eu.tintera.background.tasks.serialization/Serializer.decodeFromBytes|decodeFromBytes(kotlin.ByteArray){}[0]
+    abstract fun encodeToBytes(#A): kotlin/ByteArray // eu.tintera.background.tasks.serialization/Serializer.encodeToBytes|encodeToBytes(1:0){}[0]
+}
+
+abstract interface eu.tintera.background.tasks/Registry { // eu.tintera.background.tasks/Registry|null[0]
+    abstract fun <#A1: eu.tintera.background.tasks/Tag> registerTag(kotlin/String, kotlin.reflect/KClass<out #A1>, eu.tintera.background.tasks.serialization/TagSerializer<#A1>) // eu.tintera.background.tasks/Registry.registerTag|registerTag(kotlin.String;kotlin.reflect.KClass<out|0:0>;eu.tintera.background.tasks.serialization.TagSerializer<0:0>){0§<eu.tintera.background.tasks.Tag>}[0]
+    abstract fun <#A1: kotlin/Any, #B1: kotlin/Any, #C1: kotlin/Any> register(eu.tintera.background.tasks/TaskRegistration<#A1, #B1, #C1>) // eu.tintera.background.tasks/Registry.register|register(eu.tintera.background.tasks.TaskRegistration<0:0,0:1,0:2>){0§<kotlin.Any>;1§<kotlin.Any>;2§<kotlin.Any>}[0]
+    abstract fun openRegistrationPhase(): kotlin/AutoCloseable // eu.tintera.background.tasks/Registry.openRegistrationPhase|openRegistrationPhase(){}[0]
+}
+
+abstract interface eu.tintera.background.tasks/SimpleTaskScope : eu.tintera.background.tasks/TaskScope<kotlin/Unit, kotlin/Unit> // eu.tintera.background.tasks/SimpleTaskScope|null[0]
+
+abstract interface eu.tintera.background.tasks/Tag // eu.tintera.background.tasks/Tag|null[0]
+
+abstract interface eu.tintera.background.tasks/TaskLifecycleObserver { // eu.tintera.background.tasks/TaskLifecycleObserver|null[0]
+    open fun onCanceled(kotlin.uuid/Uuid, kotlin/String? = ...) // eu.tintera.background.tasks/TaskLifecycleObserver.onCanceled|onCanceled(kotlin.uuid.Uuid;kotlin.String?){}[0]
+    open fun onCompleted(kotlin.uuid/Uuid, eu.tintera.background.tasks/TaskResult<kotlin/Any>) // eu.tintera.background.tasks/TaskLifecycleObserver.onCompleted|onCompleted(kotlin.uuid.Uuid;eu.tintera.background.tasks.TaskResult<kotlin.Any>){}[0]
+    open fun onPreconditionsFailed(kotlin.uuid/Uuid) // eu.tintera.background.tasks/TaskLifecycleObserver.onPreconditionsFailed|onPreconditionsFailed(kotlin.uuid.Uuid){}[0]
+    open fun onPreconditionsSucceeded(kotlin.uuid/Uuid) // eu.tintera.background.tasks/TaskLifecycleObserver.onPreconditionsSucceeded|onPreconditionsSucceeded(kotlin.uuid.Uuid){}[0]
+    open fun onStarted(kotlin.uuid/Uuid) // eu.tintera.background.tasks/TaskLifecycleObserver.onStarted|onStarted(kotlin.uuid.Uuid){}[0]
+    open fun onWaitingForPreconditions(kotlin.uuid/Uuid) // eu.tintera.background.tasks/TaskLifecycleObserver.onWaitingForPreconditions|onWaitingForPreconditions(kotlin.uuid.Uuid){}[0]
+}
+
+abstract interface eu.tintera.background.tasks/TaskManager { // eu.tintera.background.tasks/TaskManager|null[0]
+    abstract fun taskInfoById(kotlin.uuid/Uuid): kotlinx.coroutines.flow/Flow<eu.tintera.background.tasks/TaskInfo?> // eu.tintera.background.tasks/TaskManager.taskInfoById|taskInfoById(kotlin.uuid.Uuid){}[0]
+    abstract fun taskInfos(eu.tintera.background.tasks/TaskInfoQuery): kotlinx.coroutines.flow/Flow<kotlin.collections/List<eu.tintera.background.tasks/TaskInfo>> // eu.tintera.background.tasks/TaskManager.taskInfos|taskInfos(eu.tintera.background.tasks.TaskInfoQuery){}[0]
+    abstract fun taskInfosByTag(kotlin/String): kotlinx.coroutines.flow/Flow<kotlin.collections/List<eu.tintera.background.tasks/TaskInfo>> // eu.tintera.background.tasks/TaskManager.taskInfosByTag|taskInfosByTag(kotlin.String){}[0]
+    abstract suspend fun <#A1: kotlin/Any> enqueuePeriodicUniqueTask(eu.tintera.background.tasks/TaskRequest<#A1>, kotlin.time/Duration, kotlin/String = ..., eu.tintera.background.tasks/ExistingPeriodicTaskPolicy = ...): kotlin.uuid/Uuid // eu.tintera.background.tasks/TaskManager.enqueuePeriodicUniqueTask|enqueuePeriodicUniqueTask(eu.tintera.background.tasks.TaskRequest<0:0>;kotlin.time.Duration;kotlin.String;eu.tintera.background.tasks.ExistingPeriodicTaskPolicy){0§<kotlin.Any>}[0]
+    abstract suspend fun <#A1: kotlin/Any> enqueueTask(eu.tintera.background.tasks/TaskRequest<#A1>): kotlin.uuid/Uuid // eu.tintera.background.tasks/TaskManager.enqueueTask|enqueueTask(eu.tintera.background.tasks.TaskRequest<0:0>){0§<kotlin.Any>}[0]
+    abstract suspend fun <#A1: kotlin/Any> enqueueUniqueTask(eu.tintera.background.tasks/TaskRequest<#A1>, kotlin/String = ..., eu.tintera.background.tasks/ExistingTaskPolicy = ...): kotlin.uuid/Uuid // eu.tintera.background.tasks/TaskManager.enqueueUniqueTask|enqueueUniqueTask(eu.tintera.background.tasks.TaskRequest<0:0>;kotlin.String;eu.tintera.background.tasks.ExistingTaskPolicy){0§<kotlin.Any>}[0]
+    abstract suspend fun cancelTaskById(kotlin.uuid/Uuid) // eu.tintera.background.tasks/TaskManager.cancelTaskById|cancelTaskById(kotlin.uuid.Uuid){}[0]
+    abstract suspend fun cancelTasksByTag(eu.tintera.background.tasks/Tag) // eu.tintera.background.tasks/TaskManager.cancelTasksByTag|cancelTasksByTag(eu.tintera.background.tasks.Tag){}[0]
+    abstract suspend fun cancelTasksByTag(kotlin/String) // eu.tintera.background.tasks/TaskManager.cancelTasksByTag|cancelTasksByTag(kotlin.String){}[0]
+    abstract suspend fun enqueueContinuation(eu.tintera.background.tasks/TaskContinuation) // eu.tintera.background.tasks/TaskManager.enqueueContinuation|enqueueContinuation(eu.tintera.background.tasks.TaskContinuation){}[0]
+    abstract suspend fun enqueueUniqueContinuation(eu.tintera.background.tasks/TaskContinuation, kotlin/String, eu.tintera.background.tasks/ExistingTaskPolicy = ...) // eu.tintera.background.tasks/TaskManager.enqueueUniqueContinuation|enqueueUniqueContinuation(eu.tintera.background.tasks.TaskContinuation;kotlin.String;eu.tintera.background.tasks.ExistingTaskPolicy){}[0]
+
+    final object Companion // eu.tintera.background.tasks/TaskManager.Companion|null[0]
+}
+
+sealed interface <#A: out kotlin/Any?> eu.tintera.background.tasks/TaskResult { // eu.tintera.background.tasks/TaskResult|null[0]
+    final class <#A1: kotlin/Any?> Success : eu.tintera.background.tasks/TaskResult<#A1> { // eu.tintera.background.tasks/TaskResult.Success|null[0]
+        constructor <init>(#A1) // eu.tintera.background.tasks/TaskResult.Success.<init>|<init>(1:0){}[0]
+
+        final val outputData // eu.tintera.background.tasks/TaskResult.Success.outputData|{}outputData[0]
+            final fun <get-outputData>(): #A1 // eu.tintera.background.tasks/TaskResult.Success.outputData.<get-outputData>|<get-outputData>(){}[0]
+
+        final fun component1(): #A1 // eu.tintera.background.tasks/TaskResult.Success.component1|component1(){}[0]
+        final fun copy(#A1 = ...): eu.tintera.background.tasks/TaskResult.Success<#A1> // eu.tintera.background.tasks/TaskResult.Success.copy|copy(1:0){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskResult.Success.toString|toString(){}[0]
+    }
+
+    final object Companion { // eu.tintera.background.tasks/TaskResult.Companion|null[0]
+        final fun <#A2: kotlin/Any?> success(#A2): eu.tintera.background.tasks/TaskResult.Success<#A2> // eu.tintera.background.tasks/TaskResult.Companion.success|success(0:0){0§<kotlin.Any?>}[0]
+        final fun failure(): eu.tintera.background.tasks/TaskResult.Failure // eu.tintera.background.tasks/TaskResult.Companion.failure|failure(){}[0]
+        final fun retry(): eu.tintera.background.tasks/TaskResult.Retry // eu.tintera.background.tasks/TaskResult.Companion.retry|retry(){}[0]
+    }
+
+    final object Failure : eu.tintera.background.tasks/TaskResult<kotlin/Nothing> { // eu.tintera.background.tasks/TaskResult.Failure|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskResult.Failure.toString|toString(){}[0]
+    }
+
+    final object Retry : eu.tintera.background.tasks/TaskResult<kotlin/Nothing> { // eu.tintera.background.tasks/TaskResult.Retry|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskResult.Retry.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskResult.Retry.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskResult.Retry.toString|toString(){}[0]
+    }
+}
+
+final class <#A: kotlin/Any, #B: kotlin/Any, #C: kotlin/Any> eu.tintera.background.tasks/TaskRegistration { // eu.tintera.background.tasks/TaskRegistration|null[0]
+    constructor <init>(kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<#A, #B, #C>>, kotlin/String, kotlin/Int, kotlin/Function0<eu.tintera.background.tasks/TaskHandler<#A, #B, #C>>, eu.tintera.background.tasks.serialization/Serializer<#A>, eu.tintera.background.tasks.serialization/Serializer<#B>, eu.tintera.background.tasks.serialization/Serializer<#C>, kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration>) // eu.tintera.background.tasks/TaskRegistration.<init>|<init>(kotlin.reflect.KClass<out|eu.tintera.background.tasks.TaskHandler<1:0,1:1,1:2>>;kotlin.String;kotlin.Int;kotlin.Function0<eu.tintera.background.tasks.TaskHandler<1:0,1:1,1:2>>;eu.tintera.background.tasks.serialization.Serializer<1:0>;eu.tintera.background.tasks.serialization.Serializer<1:1>;eu.tintera.background.tasks.serialization.Serializer<1:2>;kotlin.collections.List<eu.tintera.background.tasks.migrations.Migration>){}[0]
+
+    final val currentVersion // eu.tintera.background.tasks/TaskRegistration.currentVersion|{}currentVersion[0]
+        final fun <get-currentVersion>(): kotlin/Int // eu.tintera.background.tasks/TaskRegistration.currentVersion.<get-currentVersion>|<get-currentVersion>(){}[0]
+    final val factory // eu.tintera.background.tasks/TaskRegistration.factory|{}factory[0]
+        final fun <get-factory>(): kotlin/Function0<eu.tintera.background.tasks/TaskHandler<#A, #B, #C>> // eu.tintera.background.tasks/TaskRegistration.factory.<get-factory>|<get-factory>(){}[0]
+    final val identifier // eu.tintera.background.tasks/TaskRegistration.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // eu.tintera.background.tasks/TaskRegistration.identifier.<get-identifier>|<get-identifier>(){}[0]
+    final val inputSerializer // eu.tintera.background.tasks/TaskRegistration.inputSerializer|{}inputSerializer[0]
+        final fun <get-inputSerializer>(): eu.tintera.background.tasks.serialization/Serializer<#A> // eu.tintera.background.tasks/TaskRegistration.inputSerializer.<get-inputSerializer>|<get-inputSerializer>(){}[0]
+    final val migrations // eu.tintera.background.tasks/TaskRegistration.migrations|{}migrations[0]
+        final fun <get-migrations>(): kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> // eu.tintera.background.tasks/TaskRegistration.migrations.<get-migrations>|<get-migrations>(){}[0]
+    final val outputSerializer // eu.tintera.background.tasks/TaskRegistration.outputSerializer|{}outputSerializer[0]
+        final fun <get-outputSerializer>(): eu.tintera.background.tasks.serialization/Serializer<#B> // eu.tintera.background.tasks/TaskRegistration.outputSerializer.<get-outputSerializer>|<get-outputSerializer>(){}[0]
+    final val progressSerializer // eu.tintera.background.tasks/TaskRegistration.progressSerializer|{}progressSerializer[0]
+        final fun <get-progressSerializer>(): eu.tintera.background.tasks.serialization/Serializer<#C> // eu.tintera.background.tasks/TaskRegistration.progressSerializer.<get-progressSerializer>|<get-progressSerializer>(){}[0]
+    final val type // eu.tintera.background.tasks/TaskRegistration.type|{}type[0]
+        final fun <get-type>(): kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<#A, #B, #C>> // eu.tintera.background.tasks/TaskRegistration.type.<get-type>|<get-type>(){}[0]
+}
+
+final class <#A: kotlin/Any, #B: kotlin/Any> eu.tintera.background.tasks.migrations/Migrator { // eu.tintera.background.tasks.migrations/Migrator|null[0]
+    constructor <init>(eu.tintera.background.tasks.serialization/Serializer<#A>, kotlin/Function1<#A, #B>) // eu.tintera.background.tasks.migrations/Migrator.<init>|<init>(eu.tintera.background.tasks.serialization.Serializer<1:0>;kotlin.Function1<1:0,1:1>){}[0]
+
+    final val fromSerializer // eu.tintera.background.tasks.migrations/Migrator.fromSerializer|{}fromSerializer[0]
+        final fun <get-fromSerializer>(): eu.tintera.background.tasks.serialization/Serializer<#A> // eu.tintera.background.tasks.migrations/Migrator.fromSerializer.<get-fromSerializer>|<get-fromSerializer>(){}[0]
+    final val migrationBlock // eu.tintera.background.tasks.migrations/Migrator.migrationBlock|{}migrationBlock[0]
+        final fun <get-migrationBlock>(): kotlin/Function1<#A, #B> // eu.tintera.background.tasks.migrations/Migrator.migrationBlock.<get-migrationBlock>|<get-migrationBlock>(){}[0]
+}
+
+final class <#A: kotlin/Any> eu.tintera.background.tasks/TaskRequest { // eu.tintera.background.tasks/TaskRequest|null[0]
+    constructor <init>(kotlin/String, kotlin.time/Duration = ..., #A, eu.tintera.background.tasks/Constraints = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., eu.tintera.background.tasks/BackoffCriteria? = ..., kotlin.time/Duration = ...) // eu.tintera.background.tasks/TaskRequest.<init>|<init>(kotlin.String;kotlin.time.Duration;1:0;eu.tintera.background.tasks.Constraints;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;eu.tintera.background.tasks.BackoffCriteria?;kotlin.time.Duration){}[0]
+
+    final val backoffCriteria // eu.tintera.background.tasks/TaskRequest.backoffCriteria|{}backoffCriteria[0]
+        final fun <get-backoffCriteria>(): eu.tintera.background.tasks/BackoffCriteria? // eu.tintera.background.tasks/TaskRequest.backoffCriteria.<get-backoffCriteria>|<get-backoffCriteria>(){}[0]
+    final val constraints // eu.tintera.background.tasks/TaskRequest.constraints|{}constraints[0]
+        final fun <get-constraints>(): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/TaskRequest.constraints.<get-constraints>|<get-constraints>(){}[0]
+    final val data // eu.tintera.background.tasks/TaskRequest.data|{}data[0]
+        final fun <get-data>(): #A // eu.tintera.background.tasks/TaskRequest.data.<get-data>|<get-data>(){}[0]
+    final val identifier // eu.tintera.background.tasks/TaskRequest.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // eu.tintera.background.tasks/TaskRequest.identifier.<get-identifier>|<get-identifier>(){}[0]
+    final val initialDelay // eu.tintera.background.tasks/TaskRequest.initialDelay|{}initialDelay[0]
+        final fun <get-initialDelay>(): kotlin.time/Duration // eu.tintera.background.tasks/TaskRequest.initialDelay.<get-initialDelay>|<get-initialDelay>(){}[0]
+    final val keepResultsForAtLeast // eu.tintera.background.tasks/TaskRequest.keepResultsForAtLeast|{}keepResultsForAtLeast[0]
+        final fun <get-keepResultsForAtLeast>(): kotlin.time/Duration // eu.tintera.background.tasks/TaskRequest.keepResultsForAtLeast.<get-keepResultsForAtLeast>|<get-keepResultsForAtLeast>(){}[0]
+    final val tags // eu.tintera.background.tasks/TaskRequest.tags|{}tags[0]
+        final fun <get-tags>(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskRequest.tags.<get-tags>|<get-tags>(){}[0]
+
+    final fun component1(): kotlin/String // eu.tintera.background.tasks/TaskRequest.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Duration // eu.tintera.background.tasks/TaskRequest.component2|component2(){}[0]
+    final fun component3(): #A // eu.tintera.background.tasks/TaskRequest.component3|component3(){}[0]
+    final fun component4(): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/TaskRequest.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskRequest.component5|component5(){}[0]
+    final fun component6(): eu.tintera.background.tasks/BackoffCriteria? // eu.tintera.background.tasks/TaskRequest.component6|component6(){}[0]
+    final fun component7(): kotlin.time/Duration // eu.tintera.background.tasks/TaskRequest.component7|component7(){}[0]
+    final fun copy(kotlin/String = ..., kotlin.time/Duration = ..., #A = ..., eu.tintera.background.tasks/Constraints = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., eu.tintera.background.tasks/BackoffCriteria? = ..., kotlin.time/Duration = ...): eu.tintera.background.tasks/TaskRequest<#A> // eu.tintera.background.tasks/TaskRequest.copy|copy(kotlin.String;kotlin.time.Duration;1:0;eu.tintera.background.tasks.Constraints;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;eu.tintera.background.tasks.BackoffCriteria?;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskRequest.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskRequest.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskRequest.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks.migrations/Migration { // eu.tintera.background.tasks.migrations/Migration|null[0]
+    final val endVersion // eu.tintera.background.tasks.migrations/Migration.endVersion|{}endVersion[0]
+        final fun <get-endVersion>(): kotlin/Int // eu.tintera.background.tasks.migrations/Migration.endVersion.<get-endVersion>|<get-endVersion>(){}[0]
+    final val inputMigrator // eu.tintera.background.tasks.migrations/Migration.inputMigrator|{}inputMigrator[0]
+        final fun <get-inputMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/Migration.inputMigrator.<get-inputMigrator>|<get-inputMigrator>(){}[0]
+    final val outputMigrator // eu.tintera.background.tasks.migrations/Migration.outputMigrator|{}outputMigrator[0]
+        final fun <get-outputMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/Migration.outputMigrator.<get-outputMigrator>|<get-outputMigrator>(){}[0]
+    final val progressMigrator // eu.tintera.background.tasks.migrations/Migration.progressMigrator|{}progressMigrator[0]
+        final fun <get-progressMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/Migration.progressMigrator.<get-progressMigrator>|<get-progressMigrator>(){}[0]
+    final val startVersion // eu.tintera.background.tasks.migrations/Migration.startVersion|{}startVersion[0]
+        final fun <get-startVersion>(): kotlin/Int // eu.tintera.background.tasks.migrations/Migration.startVersion.<get-startVersion>|<get-startVersion>(){}[0]
+}
+
+final class eu.tintera.background.tasks.migrations/MigrationBuilder { // eu.tintera.background.tasks.migrations/MigrationBuilder|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int) // eu.tintera.background.tasks.migrations/MigrationBuilder.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final var inputMigrator // eu.tintera.background.tasks.migrations/MigrationBuilder.inputMigrator|{}inputMigrator[0]
+        final fun <get-inputMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/MigrationBuilder.inputMigrator.<get-inputMigrator>|<get-inputMigrator>(){}[0]
+        final fun <set-inputMigrator>(eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>?) // eu.tintera.background.tasks.migrations/MigrationBuilder.inputMigrator.<set-inputMigrator>|<set-inputMigrator>(eu.tintera.background.tasks.migrations.Migrator<kotlin.Any,kotlin.Any>?){}[0]
+    final var outputMigrator // eu.tintera.background.tasks.migrations/MigrationBuilder.outputMigrator|{}outputMigrator[0]
+        final fun <get-outputMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/MigrationBuilder.outputMigrator.<get-outputMigrator>|<get-outputMigrator>(){}[0]
+        final fun <set-outputMigrator>(eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>?) // eu.tintera.background.tasks.migrations/MigrationBuilder.outputMigrator.<set-outputMigrator>|<set-outputMigrator>(eu.tintera.background.tasks.migrations.Migrator<kotlin.Any,kotlin.Any>?){}[0]
+    final var progressMigrator // eu.tintera.background.tasks.migrations/MigrationBuilder.progressMigrator|{}progressMigrator[0]
+        final fun <get-progressMigrator>(): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>? // eu.tintera.background.tasks.migrations/MigrationBuilder.progressMigrator.<get-progressMigrator>|<get-progressMigrator>(){}[0]
+        final fun <set-progressMigrator>(eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any>?) // eu.tintera.background.tasks.migrations/MigrationBuilder.progressMigrator.<set-progressMigrator>|<set-progressMigrator>(eu.tintera.background.tasks.migrations.Migrator<kotlin.Any,kotlin.Any>?){}[0]
+
+    final fun <#A1: kotlin/Any, #B1: kotlin/Any> input(eu.tintera.background.tasks.serialization/Serializer<#A1>, kotlin/Function1<#A1, #B1>) // eu.tintera.background.tasks.migrations/MigrationBuilder.input|input(eu.tintera.background.tasks.serialization.Serializer<0:0>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any>;1§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any, #B1: kotlin/Any> migrator(eu.tintera.background.tasks.serialization/Serializer<#A1>, kotlin/Function1<#A1, #B1>): eu.tintera.background.tasks.migrations/Migrator<kotlin/Any, kotlin/Any> // eu.tintera.background.tasks.migrations/MigrationBuilder.migrator|migrator(eu.tintera.background.tasks.serialization.Serializer<0:0>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any>;1§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any, #B1: kotlin/Any> output(eu.tintera.background.tasks.serialization/Serializer<#A1>, kotlin/Function1<#A1, #B1>) // eu.tintera.background.tasks.migrations/MigrationBuilder.output|output(eu.tintera.background.tasks.serialization.Serializer<0:0>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any>;1§<kotlin.Any>}[0]
+    final fun <#A1: kotlin/Any, #B1: kotlin/Any> progress(eu.tintera.background.tasks.serialization/Serializer<#A1>, kotlin/Function1<#A1, #B1>) // eu.tintera.background.tasks.migrations/MigrationBuilder.progress|progress(eu.tintera.background.tasks.serialization.Serializer<0:0>;kotlin.Function1<0:0,0:1>){0§<kotlin.Any>;1§<kotlin.Any>}[0]
+    final fun build(): eu.tintera.background.tasks.migrations/Migration // eu.tintera.background.tasks.migrations/MigrationBuilder.build|build(){}[0]
+}
+
+final class eu.tintera.background.tasks.migrations/MigrationsBuilder { // eu.tintera.background.tasks.migrations/MigrationsBuilder|null[0]
+    constructor <init>() // eu.tintera.background.tasks.migrations/MigrationsBuilder.<init>|<init>(){}[0]
+
+    final fun add(eu.tintera.background.tasks.migrations/Migration) // eu.tintera.background.tasks.migrations/MigrationsBuilder.add|add(eu.tintera.background.tasks.migrations.Migration){}[0]
+    final fun build(): kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> // eu.tintera.background.tasks.migrations/MigrationsBuilder.build|build(){}[0]
+}
+
+final class eu.tintera.background.tasks/BackoffCriteria { // eu.tintera.background.tasks/BackoffCriteria|null[0]
+    constructor <init>(eu.tintera.background.tasks/BackoffPolicy, kotlin.time/Duration) // eu.tintera.background.tasks/BackoffCriteria.<init>|<init>(eu.tintera.background.tasks.BackoffPolicy;kotlin.time.Duration){}[0]
+
+    final val backoffPolicy // eu.tintera.background.tasks/BackoffCriteria.backoffPolicy|{}backoffPolicy[0]
+        final fun <get-backoffPolicy>(): eu.tintera.background.tasks/BackoffPolicy // eu.tintera.background.tasks/BackoffCriteria.backoffPolicy.<get-backoffPolicy>|<get-backoffPolicy>(){}[0]
+    final val delay // eu.tintera.background.tasks/BackoffCriteria.delay|{}delay[0]
+        final fun <get-delay>(): kotlin.time/Duration // eu.tintera.background.tasks/BackoffCriteria.delay.<get-delay>|<get-delay>(){}[0]
+
+    final fun component1(): eu.tintera.background.tasks/BackoffPolicy // eu.tintera.background.tasks/BackoffCriteria.component1|component1(){}[0]
+    final fun component2(): kotlin.time/Duration // eu.tintera.background.tasks/BackoffCriteria.component2|component2(){}[0]
+    final fun copy(eu.tintera.background.tasks/BackoffPolicy = ..., kotlin.time/Duration = ...): eu.tintera.background.tasks/BackoffCriteria // eu.tintera.background.tasks/BackoffCriteria.copy|copy(eu.tintera.background.tasks.BackoffPolicy;kotlin.time.Duration){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/BackoffCriteria.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/BackoffCriteria.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/BackoffCriteria.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/Constraints { // eu.tintera.background.tasks/Constraints|null[0]
+    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ...) // eu.tintera.background.tasks/Constraints.<init>|<init>(kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val requiresDeviceIdle // eu.tintera.background.tasks/Constraints.requiresDeviceIdle|{}requiresDeviceIdle[0]
+        final fun <get-requiresDeviceIdle>(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.requiresDeviceIdle.<get-requiresDeviceIdle>|<get-requiresDeviceIdle>(){}[0]
+    final val requiresNetwork // eu.tintera.background.tasks/Constraints.requiresNetwork|{}requiresNetwork[0]
+        final fun <get-requiresNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.requiresNetwork.<get-requiresNetwork>|<get-requiresNetwork>(){}[0]
+
+    final fun component1(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.component1|component1(){}[0]
+    final fun component2(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.component2|component2(){}[0]
+    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ...): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/Constraints.copy|copy(kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/Constraints.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/Constraints.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/Constraints.toString|toString(){}[0]
+
+    final object Companion { // eu.tintera.background.tasks/Constraints.Companion|null[0]
+        final val EMPTY // eu.tintera.background.tasks/Constraints.Companion.EMPTY|{}EMPTY[0]
+            final fun <get-EMPTY>(): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/Constraints.Companion.EMPTY.<get-EMPTY>|<get-EMPTY>(){}[0]
+        final val NETWORK_REQUIRED // eu.tintera.background.tasks/Constraints.Companion.NETWORK_REQUIRED|{}NETWORK_REQUIRED[0]
+            final fun <get-NETWORK_REQUIRED>(): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/Constraints.Companion.NETWORK_REQUIRED.<get-NETWORK_REQUIRED>|<get-NETWORK_REQUIRED>(){}[0]
+    }
+}
+
+final class eu.tintera.background.tasks/ForegroundInfo { // eu.tintera.background.tasks/ForegroundInfo|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Int, kotlin/String, kotlin/Int) // eu.tintera.background.tasks/ForegroundInfo.<init>|<init>(kotlin.String;kotlin.String;kotlin.Int;kotlin.String;kotlin.Int){}[0]
+
+    final val channelId // eu.tintera.background.tasks/ForegroundInfo.channelId|{}channelId[0]
+        final fun <get-channelId>(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.channelId.<get-channelId>|<get-channelId>(){}[0]
+    final val channelName // eu.tintera.background.tasks/ForegroundInfo.channelName|{}channelName[0]
+        final fun <get-channelName>(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.channelName.<get-channelName>|<get-channelName>(){}[0]
+    final val notificationIcon // eu.tintera.background.tasks/ForegroundInfo.notificationIcon|{}notificationIcon[0]
+        final fun <get-notificationIcon>(): kotlin/Int // eu.tintera.background.tasks/ForegroundInfo.notificationIcon.<get-notificationIcon>|<get-notificationIcon>(){}[0]
+    final val notificationId // eu.tintera.background.tasks/ForegroundInfo.notificationId|{}notificationId[0]
+        final fun <get-notificationId>(): kotlin/Int // eu.tintera.background.tasks/ForegroundInfo.notificationId.<get-notificationId>|<get-notificationId>(){}[0]
+    final val notificationTitle // eu.tintera.background.tasks/ForegroundInfo.notificationTitle|{}notificationTitle[0]
+        final fun <get-notificationTitle>(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.notificationTitle.<get-notificationTitle>|<get-notificationTitle>(){}[0]
+
+    final fun component1(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.component1|component1(){}[0]
+    final fun component2(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/Int // eu.tintera.background.tasks/ForegroundInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // eu.tintera.background.tasks/ForegroundInfo.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlin/Int = ..., kotlin/String = ..., kotlin/Int = ...): eu.tintera.background.tasks/ForegroundInfo // eu.tintera.background.tasks/ForegroundInfo.copy|copy(kotlin.String;kotlin.String;kotlin.Int;kotlin.String;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/ForegroundInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/ForegroundInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/ForegroundInfo.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/LabelTag : eu.tintera.background.tasks/Tag { // eu.tintera.background.tasks/LabelTag|null[0]
+    constructor <init>(kotlin/String) // eu.tintera.background.tasks/LabelTag.<init>|<init>(kotlin.String){}[0]
+
+    final val label // eu.tintera.background.tasks/LabelTag.label|{}label[0]
+        final fun <get-label>(): kotlin/String // eu.tintera.background.tasks/LabelTag.label.<get-label>|<get-label>(){}[0]
+
+    final fun component1(): kotlin/String // eu.tintera.background.tasks/LabelTag.component1|component1(){}[0]
+    final fun copy(kotlin/String = ...): eu.tintera.background.tasks/LabelTag // eu.tintera.background.tasks/LabelTag.copy|copy(kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/LabelTag.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/LabelTag.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/LabelTag.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/ParentData { // eu.tintera.background.tasks/ParentData|null[0]
+    constructor <init>(kotlin.uuid/Uuid, kotlin/String, kotlin/Any?, kotlin.time/Instant, kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<kotlin/Any, kotlin/Any, kotlin/Any>>) // eu.tintera.background.tasks/ParentData.<init>|<init>(kotlin.uuid.Uuid;kotlin.String;kotlin.Any?;kotlin.time.Instant;kotlin.reflect.KClass<out|eu.tintera.background.tasks.TaskHandler<kotlin.Any,kotlin.Any,kotlin.Any>>){}[0]
+
+    final val data // eu.tintera.background.tasks/ParentData.data|{}data[0]
+        final fun <get-data>(): kotlin/Any? // eu.tintera.background.tasks/ParentData.data.<get-data>|<get-data>(){}[0]
+    final val finishedAt // eu.tintera.background.tasks/ParentData.finishedAt|{}finishedAt[0]
+        final fun <get-finishedAt>(): kotlin.time/Instant // eu.tintera.background.tasks/ParentData.finishedAt.<get-finishedAt>|<get-finishedAt>(){}[0]
+    final val handlerType // eu.tintera.background.tasks/ParentData.handlerType|{}handlerType[0]
+        final fun <get-handlerType>(): kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<kotlin/Any, kotlin/Any, kotlin/Any>> // eu.tintera.background.tasks/ParentData.handlerType.<get-handlerType>|<get-handlerType>(){}[0]
+    final val id // eu.tintera.background.tasks/ParentData.id|{}id[0]
+        final fun <get-id>(): kotlin.uuid/Uuid // eu.tintera.background.tasks/ParentData.id.<get-id>|<get-id>(){}[0]
+    final val identifier // eu.tintera.background.tasks/ParentData.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // eu.tintera.background.tasks/ParentData.identifier.<get-identifier>|<get-identifier>(){}[0]
+
+    final fun component1(): kotlin.uuid/Uuid // eu.tintera.background.tasks/ParentData.component1|component1(){}[0]
+    final fun component2(): kotlin/String // eu.tintera.background.tasks/ParentData.component2|component2(){}[0]
+    final fun component3(): kotlin/Any? // eu.tintera.background.tasks/ParentData.component3|component3(){}[0]
+    final fun component4(): kotlin.time/Instant // eu.tintera.background.tasks/ParentData.component4|component4(){}[0]
+    final fun component5(): kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<kotlin/Any, kotlin/Any, kotlin/Any>> // eu.tintera.background.tasks/ParentData.component5|component5(){}[0]
+    final fun copy(kotlin.uuid/Uuid = ..., kotlin/String = ..., kotlin/Any? = ..., kotlin.time/Instant = ..., kotlin.reflect/KClass<out eu.tintera.background.tasks/TaskHandler<kotlin/Any, kotlin/Any, kotlin/Any>> = ...): eu.tintera.background.tasks/ParentData // eu.tintera.background.tasks/ParentData.copy|copy(kotlin.uuid.Uuid;kotlin.String;kotlin.Any?;kotlin.time.Instant;kotlin.reflect.KClass<out|eu.tintera.background.tasks.TaskHandler<kotlin.Any,kotlin.Any,kotlin.Any>>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/ParentData.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/ParentData.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/ParentData.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/ParentTaskNotFoundException : eu.tintera.background.tasks/TaskGraphException { // eu.tintera.background.tasks/ParentTaskNotFoundException|null[0]
+    constructor <init>(kotlin/String) // eu.tintera.background.tasks/ParentTaskNotFoundException.<init>|<init>(kotlin.String){}[0]
+}
+
+final class eu.tintera.background.tasks/TagsBuilder { // eu.tintera.background.tasks/TagsBuilder|null[0]
+    constructor <init>() // eu.tintera.background.tasks/TagsBuilder.<init>|<init>(){}[0]
+
+    final fun <#A1: eu.tintera.background.tasks/Tag> tag(#A1) // eu.tintera.background.tasks/TagsBuilder.tag|tag(0:0){0§<eu.tintera.background.tasks.Tag>}[0]
+    final fun build(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TagsBuilder.build|build(){}[0]
+    final fun label(kotlin/String) // eu.tintera.background.tasks/TagsBuilder.label|label(kotlin.String){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskContinuation { // eu.tintera.background.tasks/TaskContinuation|null[0]
+    constructor <init>(eu.tintera.background.tasks/TaskRequest<*>, eu.tintera.background.tasks/TaskContinuation? = ...) // eu.tintera.background.tasks/TaskContinuation.<init>|<init>(eu.tintera.background.tasks.TaskRequest<*>;eu.tintera.background.tasks.TaskContinuation?){}[0]
+    constructor <init>(kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>>, eu.tintera.background.tasks/TaskContinuation? = ...) // eu.tintera.background.tasks/TaskContinuation.<init>|<init>(kotlin.collections.List<eu.tintera.background.tasks.TaskRequest<*>>;eu.tintera.background.tasks.TaskContinuation?){}[0]
+
+    final val next // eu.tintera.background.tasks/TaskContinuation.next|{}next[0]
+        final fun <get-next>(): eu.tintera.background.tasks/TaskContinuation? // eu.tintera.background.tasks/TaskContinuation.next.<get-next>|<get-next>(){}[0]
+    final val tasks // eu.tintera.background.tasks/TaskContinuation.tasks|{}tasks[0]
+        final fun <get-tasks>(): kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>> // eu.tintera.background.tasks/TaskContinuation.tasks.<get-tasks>|<get-tasks>(){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskInfo { // eu.tintera.background.tasks/TaskInfo|null[0]
+    constructor <init>(kotlin.uuid/Uuid, kotlin/String, eu.tintera.background.tasks/State, kotlin.collections/Set<eu.tintera.background.tasks/Tag>, kotlin/Int, kotlin/Any?, kotlin.time/Instant?, kotlin/Any?, kotlin.time/Instant?, kotlin.time/Instant) // eu.tintera.background.tasks/TaskInfo.<init>|<init>(kotlin.uuid.Uuid;kotlin.String;eu.tintera.background.tasks.State;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;kotlin.Int;kotlin.Any?;kotlin.time.Instant?;kotlin.Any?;kotlin.time.Instant?;kotlin.time.Instant){}[0]
+
+    final val createdAt // eu.tintera.background.tasks/TaskInfo.createdAt|{}createdAt[0]
+        final fun <get-createdAt>(): kotlin.time/Instant // eu.tintera.background.tasks/TaskInfo.createdAt.<get-createdAt>|<get-createdAt>(){}[0]
+    final val finishedAt // eu.tintera.background.tasks/TaskInfo.finishedAt|{}finishedAt[0]
+        final fun <get-finishedAt>(): kotlin.time/Instant? // eu.tintera.background.tasks/TaskInfo.finishedAt.<get-finishedAt>|<get-finishedAt>(){}[0]
+    final val id // eu.tintera.background.tasks/TaskInfo.id|{}id[0]
+        final fun <get-id>(): kotlin.uuid/Uuid // eu.tintera.background.tasks/TaskInfo.id.<get-id>|<get-id>(){}[0]
+    final val identifier // eu.tintera.background.tasks/TaskInfo.identifier|{}identifier[0]
+        final fun <get-identifier>(): kotlin/String // eu.tintera.background.tasks/TaskInfo.identifier.<get-identifier>|<get-identifier>(){}[0]
+    final val nextScheduledTime // eu.tintera.background.tasks/TaskInfo.nextScheduledTime|{}nextScheduledTime[0]
+        final fun <get-nextScheduledTime>(): kotlin.time/Instant? // eu.tintera.background.tasks/TaskInfo.nextScheduledTime.<get-nextScheduledTime>|<get-nextScheduledTime>(){}[0]
+    final val outputData // eu.tintera.background.tasks/TaskInfo.outputData|{}outputData[0]
+        final fun <get-outputData>(): kotlin/Any? // eu.tintera.background.tasks/TaskInfo.outputData.<get-outputData>|<get-outputData>(){}[0]
+    final val progress // eu.tintera.background.tasks/TaskInfo.progress|{}progress[0]
+        final fun <get-progress>(): kotlin/Any? // eu.tintera.background.tasks/TaskInfo.progress.<get-progress>|<get-progress>(){}[0]
+    final val runAttemptCount // eu.tintera.background.tasks/TaskInfo.runAttemptCount|{}runAttemptCount[0]
+        final fun <get-runAttemptCount>(): kotlin/Int // eu.tintera.background.tasks/TaskInfo.runAttemptCount.<get-runAttemptCount>|<get-runAttemptCount>(){}[0]
+    final val state // eu.tintera.background.tasks/TaskInfo.state|{}state[0]
+        final fun <get-state>(): eu.tintera.background.tasks/State // eu.tintera.background.tasks/TaskInfo.state.<get-state>|<get-state>(){}[0]
+    final val tags // eu.tintera.background.tasks/TaskInfo.tags|{}tags[0]
+        final fun <get-tags>(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskInfo.tags.<get-tags>|<get-tags>(){}[0]
+
+    final fun component1(): kotlin.uuid/Uuid // eu.tintera.background.tasks/TaskInfo.component1|component1(){}[0]
+    final fun component10(): kotlin.time/Instant // eu.tintera.background.tasks/TaskInfo.component10|component10(){}[0]
+    final fun component2(): kotlin/String // eu.tintera.background.tasks/TaskInfo.component2|component2(){}[0]
+    final fun component3(): eu.tintera.background.tasks/State // eu.tintera.background.tasks/TaskInfo.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskInfo.component4|component4(){}[0]
+    final fun component5(): kotlin/Int // eu.tintera.background.tasks/TaskInfo.component5|component5(){}[0]
+    final fun component6(): kotlin/Any? // eu.tintera.background.tasks/TaskInfo.component6|component6(){}[0]
+    final fun component7(): kotlin.time/Instant? // eu.tintera.background.tasks/TaskInfo.component7|component7(){}[0]
+    final fun component8(): kotlin/Any? // eu.tintera.background.tasks/TaskInfo.component8|component8(){}[0]
+    final fun component9(): kotlin.time/Instant? // eu.tintera.background.tasks/TaskInfo.component9|component9(){}[0]
+    final fun copy(kotlin.uuid/Uuid = ..., kotlin/String = ..., eu.tintera.background.tasks/State = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., kotlin/Int = ..., kotlin/Any? = ..., kotlin.time/Instant? = ..., kotlin/Any? = ..., kotlin.time/Instant? = ..., kotlin.time/Instant = ...): eu.tintera.background.tasks/TaskInfo // eu.tintera.background.tasks/TaskInfo.copy|copy(kotlin.uuid.Uuid;kotlin.String;eu.tintera.background.tasks.State;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;kotlin.Int;kotlin.Any?;kotlin.time.Instant?;kotlin.Any?;kotlin.time.Instant?;kotlin.time.Instant){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskInfo.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskInfoQuery { // eu.tintera.background.tasks/TaskInfoQuery|null[0]
+    constructor <init>(kotlin.collections/Set<kotlin.uuid/Uuid>, kotlin.collections/Set<eu.tintera.background.tasks/State>, kotlin.collections/Set<eu.tintera.background.tasks/Tag>, kotlin.collections/Set<kotlin/String>) // eu.tintera.background.tasks/TaskInfoQuery.<init>|<init>(kotlin.collections.Set<kotlin.uuid.Uuid>;kotlin.collections.Set<eu.tintera.background.tasks.State>;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;kotlin.collections.Set<kotlin.String>){}[0]
+
+    final val ids // eu.tintera.background.tasks/TaskInfoQuery.ids|{}ids[0]
+        final fun <get-ids>(): kotlin.collections/Set<kotlin.uuid/Uuid> // eu.tintera.background.tasks/TaskInfoQuery.ids.<get-ids>|<get-ids>(){}[0]
+    final val states // eu.tintera.background.tasks/TaskInfoQuery.states|{}states[0]
+        final fun <get-states>(): kotlin.collections/Set<eu.tintera.background.tasks/State> // eu.tintera.background.tasks/TaskInfoQuery.states.<get-states>|<get-states>(){}[0]
+    final val tags // eu.tintera.background.tasks/TaskInfoQuery.tags|{}tags[0]
+        final fun <get-tags>(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskInfoQuery.tags.<get-tags>|<get-tags>(){}[0]
+    final val uniqueNames // eu.tintera.background.tasks/TaskInfoQuery.uniqueNames|{}uniqueNames[0]
+        final fun <get-uniqueNames>(): kotlin.collections/Set<kotlin/String> // eu.tintera.background.tasks/TaskInfoQuery.uniqueNames.<get-uniqueNames>|<get-uniqueNames>(){}[0]
+
+    final fun component1(): kotlin.collections/Set<kotlin.uuid/Uuid> // eu.tintera.background.tasks/TaskInfoQuery.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/Set<eu.tintera.background.tasks/State> // eu.tintera.background.tasks/TaskInfoQuery.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/TaskInfoQuery.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<kotlin/String> // eu.tintera.background.tasks/TaskInfoQuery.component4|component4(){}[0]
+    final fun copy(kotlin.collections/Set<kotlin.uuid/Uuid> = ..., kotlin.collections/Set<eu.tintera.background.tasks/State> = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., kotlin.collections/Set<kotlin/String> = ...): eu.tintera.background.tasks/TaskInfoQuery // eu.tintera.background.tasks/TaskInfoQuery.copy|copy(kotlin.collections.Set<kotlin.uuid.Uuid>;kotlin.collections.Set<eu.tintera.background.tasks.State>;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;kotlin.collections.Set<kotlin.String>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/TaskInfoQuery.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/TaskInfoQuery.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/TaskInfoQuery.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskInfoQueryBuilder { // eu.tintera.background.tasks/TaskInfoQueryBuilder|null[0]
+    constructor <init>() // eu.tintera.background.tasks/TaskInfoQueryBuilder.<init>|<init>(){}[0]
+
+    final fun addIds(kotlin.collections/Iterable<kotlin.uuid/Uuid>): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addIds|addIds(kotlin.collections.Iterable<kotlin.uuid.Uuid>){}[0]
+    final fun addIds(kotlin/Array<out kotlin.uuid/Uuid>...): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addIds|addIds(kotlin.Array<out|kotlin.uuid.Uuid>...){}[0]
+    final fun addStates(kotlin.collections/Iterable<eu.tintera.background.tasks/State>): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addStates|addStates(kotlin.collections.Iterable<eu.tintera.background.tasks.State>){}[0]
+    final fun addStates(kotlin/Array<out eu.tintera.background.tasks/State>...): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addStates|addStates(kotlin.Array<out|eu.tintera.background.tasks.State>...){}[0]
+    final fun addTags(kotlin.collections/Iterable<eu.tintera.background.tasks/Tag>): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addTags|addTags(kotlin.collections.Iterable<eu.tintera.background.tasks.Tag>){}[0]
+    final fun addTags(kotlin.collections/Iterable<kotlin/String>): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addTags|addTags(kotlin.collections.Iterable<kotlin.String>){}[0]
+    final fun addTags(kotlin/Array<out eu.tintera.background.tasks/Tag>...): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addTags|addTags(kotlin.Array<out|eu.tintera.background.tasks.Tag>...){}[0]
+    final fun addTags(kotlin/Array<out kotlin/String>...): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addTags|addTags(kotlin.Array<out|kotlin.String>...){}[0]
+    final fun addUniqueNames(kotlin.collections/Iterable<kotlin/String>): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addUniqueNames|addUniqueNames(kotlin.collections.Iterable<kotlin.String>){}[0]
+    final fun addUniqueNames(kotlin/Array<out kotlin/String>...): eu.tintera.background.tasks/TaskInfoQueryBuilder // eu.tintera.background.tasks/TaskInfoQueryBuilder.addUniqueNames|addUniqueNames(kotlin.Array<out|kotlin.String>...){}[0]
+    final fun build(): eu.tintera.background.tasks/TaskInfoQuery // eu.tintera.background.tasks/TaskInfoQueryBuilder.build|build(){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskTypeMismatchException : eu.tintera.background.tasks/TaskGraphException { // eu.tintera.background.tasks/TaskTypeMismatchException|null[0]
+    constructor <init>(kotlin/String) // eu.tintera.background.tasks/TaskTypeMismatchException.<init>|<init>(kotlin.String){}[0]
+}
+
+open class eu.tintera.background.tasks/TaskGraphException : kotlin/RuntimeException { // eu.tintera.background.tasks/TaskGraphException|null[0]
+    constructor <init>(kotlin/String, kotlin/Throwable? = ...) // eu.tintera.background.tasks/TaskGraphException.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+}
+
+final fun (eu.tintera.background.tasks/TaskContinuation).eu.tintera.background.tasks/then(eu.tintera.background.tasks/TaskRequest<*>): eu.tintera.background.tasks/TaskContinuation // eu.tintera.background.tasks/then|then@eu.tintera.background.tasks.TaskContinuation(eu.tintera.background.tasks.TaskRequest<*>){}[0]
+final fun (eu.tintera.background.tasks/TaskContinuation).eu.tintera.background.tasks/then(kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>>): eu.tintera.background.tasks/TaskContinuation // eu.tintera.background.tasks/then|then@eu.tintera.background.tasks.TaskContinuation(kotlin.collections.List<eu.tintera.background.tasks.TaskRequest<*>>){}[0]
+final fun (eu.tintera.background.tasks/TaskManager).eu.tintera.background.tasks/taskInfos(kotlin/Function1<eu.tintera.background.tasks/TaskInfoQueryBuilder, kotlin/Unit>): kotlinx.coroutines.flow/Flow<kotlin.collections/List<eu.tintera.background.tasks/TaskInfo>> // eu.tintera.background.tasks/taskInfos|taskInfos@eu.tintera.background.tasks.TaskManager(kotlin.Function1<eu.tintera.background.tasks.TaskInfoQueryBuilder,kotlin.Unit>){}[0]
+final fun (eu.tintera.background.tasks/TaskRequest<*>).eu.tintera.background.tasks/then(eu.tintera.background.tasks/TaskRequest<*>): eu.tintera.background.tasks/TaskContinuation // eu.tintera.background.tasks/then|then@eu.tintera.background.tasks.TaskRequest<*>(eu.tintera.background.tasks.TaskRequest<*>){}[0]
+final fun (eu.tintera.background.tasks/TaskRequest<*>).eu.tintera.background.tasks/then(kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>>): eu.tintera.background.tasks/TaskContinuation // eu.tintera.background.tasks/then|then@eu.tintera.background.tasks.TaskRequest<*>(kotlin.collections.List<eu.tintera.background.tasks.TaskRequest<*>>){}[0]
+final fun (kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>>).eu.tintera.background.tasks/then(eu.tintera.background.tasks/TaskRequest<*>): eu.tintera.background.tasks/TaskContinuation // eu.tintera.background.tasks/then|then@kotlin.collections.List<eu.tintera.background.tasks.TaskRequest<*>>(eu.tintera.background.tasks.TaskRequest<*>){}[0]
+final fun (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/contains(kotlin/String): kotlin/Boolean // eu.tintera.background.tasks/contains|contains@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(kotlin.String){}[0]
+final fun (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/labels(): kotlin.collections/List<kotlin/String> // eu.tintera.background.tasks/labels|labels@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(){}[0]
+final fun eu.tintera.background.tasks.migrations/migrations(kotlin/Function1<eu.tintera.background.tasks.migrations/MigrationsBuilder, kotlin/Unit>): kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> // eu.tintera.background.tasks.migrations/migrations|migrations(kotlin.Function1<eu.tintera.background.tasks.migrations.MigrationsBuilder,kotlin.Unit>){}[0]
+final fun eu.tintera.background.tasks/tags(kotlin/Function1<eu.tintera.background.tasks/TagsBuilder, kotlin/Unit>): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/tags|tags(kotlin.Function1<eu.tintera.background.tasks.TagsBuilder,kotlin.Unit>){}[0]
+final inline fun (eu.tintera.background.tasks.migrations/MigrationsBuilder).eu.tintera.background.tasks.migrations/migration(kotlin/Int, kotlin/Int, kotlin/Function1<eu.tintera.background.tasks.migrations/MigrationBuilder, kotlin/Unit>) // eu.tintera.background.tasks.migrations/migration|migration@eu.tintera.background.tasks.migrations.MigrationsBuilder(kotlin.Int;kotlin.Int;kotlin.Function1<eu.tintera.background.tasks.migrations.MigrationBuilder,kotlin.Unit>){}[0]
+final inline fun <#A: kotlin/Any?> (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/registering(kotlin/Function0<#A>): #A // eu.tintera.background.tasks/registering|registering@eu.tintera.background.tasks.Registry(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/Tag> (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/registerTag(kotlin/String, eu.tintera.background.tasks.serialization/TagSerializer<#A>) // eu.tintera.background.tasks/registerTag|registerTag@eu.tintera.background.tasks.Registry(kotlin.String;eu.tintera.background.tasks.serialization.TagSerializer<0:0>){0§<eu.tintera.background.tasks.Tag>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/Tag> (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/containsType(): kotlin/Boolean // eu.tintera.background.tasks/containsType|containsType@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(){0§<eu.tintera.background.tasks.Tag>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/Tag> (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/get(): kotlin.collections/List<#A> // eu.tintera.background.tasks/get|get@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(){0§<eu.tintera.background.tasks.Tag>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/Tag> (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/getOrNull(): #A? // eu.tintera.background.tasks/getOrNull|getOrNull@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(){0§<eu.tintera.background.tasks.Tag>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/TaskHandler<#B, #C, #D>, #B: reified kotlin/Any, #C: reified kotlin/Any, #D: reified kotlin/Any> (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/register(kotlin/String, kotlin/Int = ..., eu.tintera.background.tasks.serialization/Serializer<#B>, eu.tintera.background.tasks.serialization/Serializer<#C>, eu.tintera.background.tasks.serialization/Serializer<#D>, kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> = ..., noinline kotlin/Function0<#A>) // eu.tintera.background.tasks/register|register@eu.tintera.background.tasks.Registry(kotlin.String;kotlin.Int;eu.tintera.background.tasks.serialization.Serializer<0:1>;eu.tintera.background.tasks.serialization.Serializer<0:2>;eu.tintera.background.tasks.serialization.Serializer<0:3>;kotlin.collections.List<eu.tintera.background.tasks.migrations.Migration>;kotlin.Function0<0:0>){0§<eu.tintera.background.tasks.TaskHandler<0:1,0:2,0:3>>;1§<kotlin.Any>;2§<kotlin.Any>;3§<kotlin.Any>}[0]
+final inline fun <#A: reified eu.tintera.background.tasks/TaskHandler<#B, *, *>, #B: kotlin/Any> eu.tintera.background.tasks/taskRequest(#B, kotlin/String, kotlin.time/Duration = ..., eu.tintera.background.tasks/Constraints = ..., kotlin.collections/Set<eu.tintera.background.tasks/Tag> = ..., eu.tintera.background.tasks/BackoffCriteria? = ..., kotlin.time/Duration = ...): eu.tintera.background.tasks/TaskRequest<#B> // eu.tintera.background.tasks/taskRequest|taskRequest(0:1;kotlin.String;kotlin.time.Duration;eu.tintera.background.tasks.Constraints;kotlin.collections.Set<eu.tintera.background.tasks.Tag>;eu.tintera.background.tasks.BackoffCriteria?;kotlin.time.Duration){0§<eu.tintera.background.tasks.TaskHandler<0:1,*,*>>;1§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/latestParentOutputOfType(): #A // eu.tintera.background.tasks/latestParentOutputOfType|latestParentOutputOfType@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/latestParentOutputOfTypeOrNull(): #A? // eu.tintera.background.tasks/latestParentOutputOfTypeOrNull|latestParentOutputOfTypeOrNull@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputOfType(): #A // eu.tintera.background.tasks/parentOutputOfType|parentOutputOfType@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputOfTypeOrNull(): #A? // eu.tintera.background.tasks/parentOutputOfTypeOrNull|parentOutputOfTypeOrNull@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputsOfType(): kotlin.collections/List<#A> // eu.tintera.background.tasks/parentOutputsOfType|parentOutputsOfType@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any>}[0]
+final inline fun <#A: reified kotlin/Any?, #B: reified eu.tintera.background.tasks/TaskHandler<out kotlin/Any, out kotlin/Any, out kotlin/Any>> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputs(): kotlin.collections/List<#A> // eu.tintera.background.tasks/parentOutputs|parentOutputs@eu.tintera.background.tasks.TaskScope<*,*>(){0§<kotlin.Any?>;1§<eu.tintera.background.tasks.TaskHandler<out|kotlin.Any,out|kotlin.Any,out|kotlin.Any>>}[0]
+final inline fun <#A: reified kotlin/Any?> (eu.tintera.background.tasks/TaskInfo).eu.tintera.background.tasks/outputAs(): #A? // eu.tintera.background.tasks/outputAs|outputAs@eu.tintera.background.tasks.TaskInfo(){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (eu.tintera.background.tasks/TaskInfo).eu.tintera.background.tasks/progressAs(): #A? // eu.tintera.background.tasks/progressAs|progressAs@eu.tintera.background.tasks.TaskInfo(){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutput(kotlin/String): #A // eu.tintera.background.tasks/parentOutput|parentOutput@eu.tintera.background.tasks.TaskScope<*,*>(kotlin.String){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputOrNull(kotlin/String): #A? // eu.tintera.background.tasks/parentOutputOrNull|parentOutputOrNull@eu.tintera.background.tasks.TaskScope<*,*>(kotlin.String){0§<kotlin.Any?>}[0]
+final inline fun <#A: reified kotlin/Any?> (eu.tintera.background.tasks/TaskScope<*, *>).eu.tintera.background.tasks/parentOutputs(kotlin/String): kotlin.collections/List<#A> // eu.tintera.background.tasks/parentOutputs|parentOutputs@eu.tintera.background.tasks.TaskScope<*,*>(kotlin.String){0§<kotlin.Any?>}[0]
+final inline fun eu.tintera.background.tasks.migrations/migration(kotlin/Int, kotlin/Int, kotlin/Function1<eu.tintera.background.tasks.migrations/MigrationBuilder, kotlin/Unit>): eu.tintera.background.tasks.migrations/Migration // eu.tintera.background.tasks.migrations/migration|migration(kotlin.Int;kotlin.Int;kotlin.Function1<eu.tintera.background.tasks.migrations.MigrationBuilder,kotlin.Unit>){}[0]

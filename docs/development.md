@@ -100,6 +100,36 @@ waits until a maintainer approves the run. When the check fails, the test report
 
 ---
 
+## Public API
+
+The modules users call directly (`guard`, `tasks:api`, `tasks:compat`, `tasks:runtime`, `tasks:koin:*`,
+`tasks:serialization:*`) apply the `eu.tintera.background.abi` convention plugin. It keeps a dump of the module's
+public ABI in its `api/` directory (`jvm/`, `android/` and one `.klib.api` for iOS and the web) and `check` fails
+when the code no longer matches the dump. The other modules are implementation published alongside them, which
+consumers get in the same version through `tasks-runtime`; declarations marked `@InternalTasksApi` are left out of
+the dumps as well.
+
+After an intended change to the public API, update the dumps and commit them with the change:
+
+```bash
+./gradlew updateKotlinAbi
+```
+
+The dumps can be updated on any OS (the iOS ones are cross-compiled). The diff of the `.api` files is the change to
+the API, so it is what a reviewer reads to judge compatibility:
+
+- **Only added lines**: compatible, any label.
+- **A removed or changed line**: a declaration that code compiled against the previous version may still call.
+  That includes adding a parameter to a constructor or function, even with a default value: the old signature,
+  `copy` of a data class included, disappears. The `Release notes label` check then requires the `breaking`
+  label. Either keep the old declaration (`@Deprecated(level = DeprecationLevel.HIDDEN)`), or accept the break and
+  release a new minor version (major after 1.0).
+
+The label decides the version: a release that contains a `breaking` pull request raises the minor version (major
+after 1.0), any other release the patch version.
+
+---
+
 ## Room / KSP Code Generation
 
 The project uses **Room for Kotlin Multiplatform** (version in `gradle/libs.versions.toml`) and KSP for schema compilation and DAO implementation generation.
@@ -133,7 +163,8 @@ writes unsigned artifacts to `build/local-repo`, which a consumer can use as `ma
 `main` accepts changes only through pull requests with green checks (a ruleset without exceptions), so the
 version changes go through pull requests too.
 
-1. Set `version=X.Y.Z` in `gradle.properties` in a pull request labelled `internal` (“Prepare release vX.Y.Z”),
+1. Pick the version from the labels of the pull requests merged since the previous release (see
+   [Public API](#public-api)). Set `version=X.Y.Z` in `gradle.properties` in a pull request labelled `internal` (“Prepare release vX.Y.Z”),
    merge it and pull `main`.
 2. Run `scripts/release.sh` on `main`. It checks that local `main` is exactly `origin/main` and that the version is
    not a snapshot, runs `check` and, after confirmation, pushes the tag `vX.Y.Z`. It pushes no commits.

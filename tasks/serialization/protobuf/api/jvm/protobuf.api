@@ -1,0 +1,8 @@
+public final class eu/tintera/background/tasks/ProtobufSerializerKt {
+	public static final fun protobufSerializer (Lkotlinx/serialization/KSerializer;)Leu/tintera/background/tasks/serialization/Serializer;
+}
+
+public final class eu/tintera/background/tasks/ProtobufTagSerializerKt {
+	public static final fun protobufTagSerializer (Lkotlinx/serialization/KSerializer;)Leu/tintera/background/tasks/serialization/TagSerializer;
+}
+

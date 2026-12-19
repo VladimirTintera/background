@@ -1,0 +1,73 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Alias: ios => [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background.tasks:runtime>
+abstract class eu.tintera.background.tasks.runtime/TasksInitializerBase { // eu.tintera.background.tasks.runtime/TasksInitializerBase|null[0]
+    constructor <init>() // eu.tintera.background.tasks.runtime/TasksInitializerBase.<init>|<init>(){}[0]
+}
+
+final class eu.tintera.background.tasks/TaskManagerConfiguration { // eu.tintera.background.tasks/TaskManagerConfiguration|null[0]
+    final val allowDestructiveMigration // eu.tintera.background.tasks/TaskManagerConfiguration.allowDestructiveMigration|{}allowDestructiveMigration[0]
+        final fun <get-allowDestructiveMigration>(): kotlin/Boolean // eu.tintera.background.tasks/TaskManagerConfiguration.allowDestructiveMigration.<get-allowDestructiveMigration>|<get-allowDestructiveMigration>(){}[0]
+    final val databaseDirectory // eu.tintera.background.tasks/TaskManagerConfiguration.databaseDirectory|{}databaseDirectory[0]
+        final fun <get-databaseDirectory>(): kotlin/String? // eu.tintera.background.tasks/TaskManagerConfiguration.databaseDirectory.<get-databaseDirectory>|<get-databaseDirectory>(){}[0]
+    final val databaseName // eu.tintera.background.tasks/TaskManagerConfiguration.databaseName|{}databaseName[0]
+        final fun <get-databaseName>(): kotlin/String // eu.tintera.background.tasks/TaskManagerConfiguration.databaseName.<get-databaseName>|<get-databaseName>(){}[0]
+    final val executionContextReleaseDebounce // eu.tintera.background.tasks/TaskManagerConfiguration.executionContextReleaseDebounce|{}executionContextReleaseDebounce[0]
+        final fun <get-executionContextReleaseDebounce>(): kotlin.time/Duration // eu.tintera.background.tasks/TaskManagerConfiguration.executionContextReleaseDebounce.<get-executionContextReleaseDebounce>|<get-executionContextReleaseDebounce>(){}[0]
+    final val executionEnvironment // eu.tintera.background.tasks/TaskManagerConfiguration.executionEnvironment|{}executionEnvironment[0]
+        final fun <get-executionEnvironment>(): eu.tintera.background.guard/ExecutionEnvironment? // eu.tintera.background.tasks/TaskManagerConfiguration.executionEnvironment.<get-executionEnvironment>|<get-executionEnvironment>(){}[0]
+    final val maxConcurrentTasks // eu.tintera.background.tasks/TaskManagerConfiguration.maxConcurrentTasks|{}maxConcurrentTasks[0]
+        final fun <get-maxConcurrentTasks>(): kotlin/Int // eu.tintera.background.tasks/TaskManagerConfiguration.maxConcurrentTasks.<get-maxConcurrentTasks>|<get-maxConcurrentTasks>(){}[0]
+    final val registryWarmupTimeout // eu.tintera.background.tasks/TaskManagerConfiguration.registryWarmupTimeout|{}registryWarmupTimeout[0]
+        final fun <get-registryWarmupTimeout>(): kotlin.time/Duration // eu.tintera.background.tasks/TaskManagerConfiguration.registryWarmupTimeout.<get-registryWarmupTimeout>|<get-registryWarmupTimeout>(){}[0]
+    final val sqLiteDriver // eu.tintera.background.tasks/TaskManagerConfiguration.sqLiteDriver|{}sqLiteDriver[0]
+        // Targets: [ios]
+        final fun <get-sqLiteDriver>(): androidx.sqlite/SQLiteDriver? // eu.tintera.background.tasks/TaskManagerConfiguration.sqLiteDriver.<get-sqLiteDriver>|<get-sqLiteDriver>(){}[0]
+
+        // Targets: [js, wasmJs]
+        final fun <get-sqLiteDriver>(): androidx.sqlite/SQLiteDriver // eu.tintera.background.tasks/TaskManagerConfiguration.sqLiteDriver.<get-sqLiteDriver>|<get-sqLiteDriver>(){}[0]
+
+    // Targets: [ios]
+    constructor <init>(androidx.sqlite/SQLiteDriver? = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin.time/Duration = ..., kotlin/Int = ..., kotlin.time/Duration = ..., kotlin/String? = ..., kotlin/String? = ..., eu.tintera.background.guard/ExecutionEnvironment? = ...) // eu.tintera.background.tasks/TaskManagerConfiguration.<init>|<init>(androidx.sqlite.SQLiteDriver?;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.time.Duration;kotlin.Int;kotlin.time.Duration;kotlin.String?;kotlin.String?;eu.tintera.background.guard.ExecutionEnvironment?){}[0]
+
+    // Targets: [ios]
+    final val appRefreshTaskIdentifier // eu.tintera.background.tasks/TaskManagerConfiguration.appRefreshTaskIdentifier|{}appRefreshTaskIdentifier[0]
+        final fun <get-appRefreshTaskIdentifier>(): kotlin/String? // eu.tintera.background.tasks/TaskManagerConfiguration.appRefreshTaskIdentifier.<get-appRefreshTaskIdentifier>|<get-appRefreshTaskIdentifier>(){}[0]
+
+    // Targets: [ios]
+    final val bgProcessingTaskIdentifier // eu.tintera.background.tasks/TaskManagerConfiguration.bgProcessingTaskIdentifier|{}bgProcessingTaskIdentifier[0]
+        final fun <get-bgProcessingTaskIdentifier>(): kotlin/String? // eu.tintera.background.tasks/TaskManagerConfiguration.bgProcessingTaskIdentifier.<get-bgProcessingTaskIdentifier>|<get-bgProcessingTaskIdentifier>(){}[0]
+
+    // Targets: [js, wasmJs]
+    constructor <init>(androidx.sqlite/SQLiteDriver, kotlin/Int = ..., kotlin.time/Duration = ..., eu.tintera.background.guard/ExecutionEnvironment? = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin.time/Duration = ...) // eu.tintera.background.tasks/TaskManagerConfiguration.<init>|<init>(androidx.sqlite.SQLiteDriver;kotlin.Int;kotlin.time.Duration;eu.tintera.background.guard.ExecutionEnvironment?;kotlin.String;kotlin.String?;kotlin.Boolean;kotlin.time.Duration){}[0]
+}
+
+final object eu.tintera.background.tasks/Tasks { // eu.tintera.background.tasks/Tasks|null[0]
+    final val executionEnvironment // eu.tintera.background.tasks/Tasks.executionEnvironment|{}executionEnvironment[0]
+        final fun <get-executionEnvironment>(): eu.tintera.background.guard/ExecutionEnvironment // eu.tintera.background.tasks/Tasks.executionEnvironment.<get-executionEnvironment>|<get-executionEnvironment>(){}[0]
+    final val registry // eu.tintera.background.tasks/Tasks.registry|{}registry[0]
+        final fun <get-registry>(): eu.tintera.background.tasks/Registry // eu.tintera.background.tasks/Tasks.registry.<get-registry>|<get-registry>(){}[0]
+    final val taskManager // eu.tintera.background.tasks/Tasks.taskManager|{}taskManager[0]
+        final fun <get-taskManager>(): eu.tintera.background.tasks/TaskManager // eu.tintera.background.tasks/Tasks.taskManager.<get-taskManager>|<get-taskManager>(){}[0]
+}
+
+final object eu.tintera.background.tasks/TasksInitializer : eu.tintera.background.tasks.runtime/TasksInitializerBase { // eu.tintera.background.tasks/TasksInitializer|null[0]
+    final fun initialize(eu.tintera.background.tasks/TaskManagerConfiguration, kotlin.collections/List<eu.tintera.background.tasks/TaskLifecycleObserver> = ..., kotlin.collections/List<eu.tintera.background.tasks/TasksLogger> = ...): eu.tintera.background.tasks/TaskManager // eu.tintera.background.tasks/TasksInitializer.initialize|initialize(eu.tintera.background.tasks.TaskManagerConfiguration;kotlin.collections.List<eu.tintera.background.tasks.TaskLifecycleObserver>;kotlin.collections.List<eu.tintera.background.tasks.TasksLogger>){}[0]
+}
+
+// Targets: [ios]
+final suspend fun (eu.tintera.background.tasks/TaskManager).eu.tintera.background.tasks/executeFromIosBackgroundEvent(kotlin.coroutines/SuspendFunction1<eu.tintera.background.tasks/TaskManager, kotlin/Unit>) // eu.tintera.background.tasks/executeFromIosBackgroundEvent|executeFromIosBackgroundEvent@eu.tintera.background.tasks.TaskManager(kotlin.coroutines.SuspendFunction1<eu.tintera.background.tasks.TaskManager,kotlin.Unit>){}[0]
+
+// Targets: [js, wasmJs]
+final class eu.tintera.background.tasks.runtime/WebAppStateObserver : eu.tintera.background.tasks.core/AppStateObserver { // eu.tintera.background.tasks.runtime/WebAppStateObserver|null[0]
+    constructor <init>() // eu.tintera.background.tasks.runtime/WebAppStateObserver.<init>|<init>(){}[0]
+
+    final val isBackground // eu.tintera.background.tasks.runtime/WebAppStateObserver.isBackground|{}isBackground[0]
+        final fun <get-isBackground>(): kotlinx.coroutines.flow/StateFlow<kotlin/Boolean> // eu.tintera.background.tasks.runtime/WebAppStateObserver.isBackground.<get-isBackground>|<get-isBackground>(){}[0]
+}

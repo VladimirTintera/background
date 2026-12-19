@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <eu.tintera.background.tasks.serialization:compat>
+final fun (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/register(kotlin/String, kotlin/Function0<eu.tintera.background.tasks/TaskHandler<eu.tintera.background.tasks.compat/Data, eu.tintera.background.tasks.compat/Data, eu.tintera.background.tasks.compat/Data>>) // eu.tintera.background.tasks/register|register@eu.tintera.background.tasks.Registry(kotlin.String;kotlin.Function0<eu.tintera.background.tasks.TaskHandler<eu.tintera.background.tasks.compat.Data,eu.tintera.background.tasks.compat.Data,eu.tintera.background.tasks.compat.Data>>){}[0]
+final fun eu.tintera.background.tasks/dataSerializer(): eu.tintera.background.tasks.serialization/Serializer<eu.tintera.background.tasks.compat/Data> // eu.tintera.background.tasks/dataSerializer|dataSerializer(){}[0]
