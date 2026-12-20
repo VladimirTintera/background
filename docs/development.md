@@ -125,8 +125,9 @@ the API, so it is what a reviewer reads to judge compatibility:
   label. Either keep the old declaration (`@Deprecated(level = DeprecationLevel.HIDDEN)`), or accept the break and
   release a new minor version (major after 1.0).
 
-The label decides the version: a release that contains a `breaking` pull request raises the minor version (major
-after 1.0), any other release the patch version.
+The labels decide the version (`version=auto` in the Release workflow): before 1.0, a release with a `breaking`
+pull request raises the minor version and any other release the patch version; from 1.0, `breaking` raises the
+major version, `enhancement` the minor version and anything else the patch version.
 
 ---
 
@@ -160,21 +161,32 @@ writes unsigned artifacts to `build/local-repo`, which a consumer can use as `ma
 
 ### Releasing
 
-`main` accepts changes only through pull requests with green checks (a ruleset without exceptions), so the
-version changes go through pull requests too.
+Releases are made by the **Release** workflow (`.github/workflows/release.yml`), started by hand from the Actions
+tab or with
 
-1. Pick the version from the labels of the pull requests merged since the previous release (see
-   [Public API](#public-api)). Set `version=X.Y.Z` in `gradle.properties` in a pull request labelled `internal` (“Prepare release vX.Y.Z”),
-   merge it and pull `main`.
-2. Run `scripts/release.sh` on `main`. It checks that local `main` is exactly `origin/main` and that the version is
-   not a snapshot, runs `check` and, after confirmation, pushes the tag `vX.Y.Z`. It pushes no commits.
-3. The tag starts `.github/workflows/publish.yml`, which tests, signs and uploads everything to the Central
-   Portal as one deployment, published automatically after validation. Once the upload is accepted, it creates
-   the GitHub Release with generated notes (see below).
-4. Set the next `-SNAPSHOT` version in another pull request labelled `internal`.
+```bash
+gh workflow run release.yml -f version=auto -f dry_run=true
+```
 
-The workflow needs these repository secrets: `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Central
-Portal user token), `SIGNING_KEY` (ASCII-armored private key), `SIGNING_KEY_ID` and `SIGNING_PASSWORD`.
+The version exists only there: `gradle.properties` keeps `0.0.0-SNAPSHOT` for local builds, so no pull request
+bumps it before or after a release.
+
+1. Check the [Usage Center](https://central.sonatype.com/publishing/usage) for the monthly file limit (see below).
+2. Run the workflow on `main` with `dry_run` (the default). It works out the version and lists the pull requests
+   merged since the previous release with their labels in the run summary. Nothing is published.
+3. Run it again without `dry_run`. On the head of `main` at that moment it runs `check`, signs and uploads
+   everything to the Central Portal as one deployment, published automatically after validation. Once the upload is
+   accepted, it creates the tag `vX.Y.Z` on that commit and the GitHub Release with generated notes (see below). A
+   failed run leaves neither a tag nor a release behind.
+
+`version` is `auto` or an explicit `X.Y.Z`. `auto` follows the labels of the pull requests since the previous
+release (see [Public API](#public-api)); an explicit version that differs from it is released with a warning.
+
+The publishing job runs in the `release` environment. Moving the secrets below from the repository into that
+environment, limited to `main`, keeps them out of reach of every other workflow.
+
+The workflow needs these secrets: `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` (a Central Portal user
+token), `SIGNING_KEY` (ASCII-armored private key), `SIGNING_KEY_ID` and `SIGNING_PASSWORD`.
 
 ### Release notes
 

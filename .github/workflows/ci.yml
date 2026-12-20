@@ -1,6 +1,6 @@
 name: CI
 
-# The same `check` the release runs (publish.yml), so a change that would stop a release fails on its pull request
+# The same `check` the release runs (release.yml), so a change that would stop a release fails on its pull request
 # instead of on the tag.
 on:
   pull_request:
