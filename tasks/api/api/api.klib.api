@@ -297,12 +297,19 @@ final class eu.tintera.background.tasks.migrations/MigrationsBuilder { // eu.tin
 }
 
 final class eu.tintera.background.tasks/AndroidConstraints { // eu.tintera.background.tasks/AndroidConstraints|null[0]
+    final val allowsUnvalidatedNetwork // eu.tintera.background.tasks/AndroidConstraints.allowsUnvalidatedNetwork|{}allowsUnvalidatedNetwork[0]
+        final fun <get-allowsUnvalidatedNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraints.allowsUnvalidatedNetwork.<get-allowsUnvalidatedNetwork>|<get-allowsUnvalidatedNetwork>(){}[0]
+
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraints.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/AndroidConstraints.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.tintera.background.tasks/AndroidConstraints.toString|toString(){}[0]
 }
 
-final class eu.tintera.background.tasks/AndroidConstraintsBuilder // eu.tintera.background.tasks/AndroidConstraintsBuilder|null[0]
+final class eu.tintera.background.tasks/AndroidConstraintsBuilder { // eu.tintera.background.tasks/AndroidConstraintsBuilder|null[0]
+    final var allowsUnvalidatedNetwork // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork|{}allowsUnvalidatedNetwork[0]
+        final fun <get-allowsUnvalidatedNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork.<get-allowsUnvalidatedNetwork>|<get-allowsUnvalidatedNetwork>(){}[0]
+        final fun <set-allowsUnvalidatedNetwork>(kotlin/Boolean) // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork.<set-allowsUnvalidatedNetwork>|<set-allowsUnvalidatedNetwork>(kotlin.Boolean){}[0]
+}
 
 final class eu.tintera.background.tasks/BackoffCriteria { // eu.tintera.background.tasks/BackoffCriteria|null[0]
     constructor <init>(eu.tintera.background.tasks/BackoffPolicy, kotlin.time/Duration) // eu.tintera.background.tasks/BackoffCriteria.<init>|<init>(eu.tintera.background.tasks.BackoffPolicy;kotlin.time.Duration){}[0]

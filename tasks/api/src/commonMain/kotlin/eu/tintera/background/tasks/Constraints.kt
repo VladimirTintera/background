@@ -40,15 +40,29 @@ class Constraints internal constructor(
 }
 
 /**
- * Options of [Constraints] that apply on Android only; the other platforms ignore them. There are none yet, the
- * section is where Android-specific conditions (WorkManager's network request, for example) go.
+ * Options of [Constraints] that apply on Android only; the other platforms ignore them.
+ *
+ * @property allowsUnvalidatedNetwork with [Constraints.requiresNetwork], a network Android has not validated is
+ * enough. Android counts a network as connected for background work only once it has checked that the network
+ * reaches the internet (`NET_CAPABILITY_VALIDATED`). A closed network, such as a hospital Wi-Fi with an on-premise
+ * server and no way out, never passes that check, so a task that only talks to a server inside that network would
+ * wait forever. With this option the task runs on any connected network, validated or not. It takes effect on
+ * Android 9 (API 28) and newer; older versions accept only validated networks for background work. Without
+ * [Constraints.requiresNetwork] it has no effect.
+ *
+ * The option decides only when the task starts. Its own connections go through the default network: on a device
+ * where another, validated network (mobile data) is the default, a server reachable only through the unvalidated
+ * Wi-Fi may stay out of reach.
  */
-class AndroidConstraints internal constructor() {
-    override fun equals(other: Any?) = other is AndroidConstraints
+class AndroidConstraints internal constructor(
+    val allowsUnvalidatedNetwork: Boolean,
+) {
+    override fun equals(other: Any?) = other is AndroidConstraints &&
+        allowsUnvalidatedNetwork == other.allowsUnvalidatedNetwork
 
-    override fun hashCode() = 0
+    override fun hashCode() = allowsUnvalidatedNetwork.hashCode()
 
-    override fun toString() = "AndroidConstraints()"
+    override fun toString() = "AndroidConstraints(allowsUnvalidatedNetwork=$allowsUnvalidatedNetwork)"
 }
 
 @DslMarker
@@ -91,5 +105,11 @@ class ConstraintsBuilder internal constructor() {
 
 @ConstraintsDsl
 class AndroidConstraintsBuilder internal constructor() {
-    internal fun build() = AndroidConstraints()
+
+    /** See [AndroidConstraints.allowsUnvalidatedNetwork]. */
+    var allowsUnvalidatedNetwork: Boolean = false
+
+    internal fun build() = AndroidConstraints(
+        allowsUnvalidatedNetwork = allowsUnvalidatedNetwork,
+    )
 }

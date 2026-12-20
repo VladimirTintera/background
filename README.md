@@ -199,13 +199,14 @@ taskManager.enqueuePeriodicUniqueTask(
 
 // Constraints other than the two shortcuts are built. The top level means the same on every platform; what
 // exists on one platform only has its own section, set from common code and ignored on the other platforms.
+// Here a task for a server inside a closed network (no internet behind the Wi-Fi): Android would otherwise wait
+// for a network it has validated as reaching the internet, which never comes.
 taskRequest<SyncHandler, Unit>(
-    identifier = "nightly-sync",
+    identifier = "on-premise-sync",
     data = Unit,
     constraints = constraints {
         requiresNetwork = true
-        requiresDeviceIdle = true
-        android { /* Android-only options */ }
+        android { allowsUnvalidatedNetwork = true }
     },
 )
 ```

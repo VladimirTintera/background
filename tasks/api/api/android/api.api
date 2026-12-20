@@ -1,10 +1,13 @@
 public final class eu/tintera/background/tasks/AndroidConstraints {
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowsUnvalidatedNetwork ()Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class eu/tintera/background/tasks/AndroidConstraintsBuilder {
+	public final fun getAllowsUnvalidatedNetwork ()Z
+	public final fun setAllowsUnvalidatedNetwork (Z)V
 }
 
 public final class eu/tintera/background/tasks/BackoffCriteria {

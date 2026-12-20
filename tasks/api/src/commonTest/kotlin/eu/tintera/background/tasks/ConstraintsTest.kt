@@ -44,12 +44,25 @@ class ConstraintsTest {
     }
 
     @Test
-    fun androidSectionDoesNotChangeTheCommonOptions() {
-        val constraints = constraints {
+    fun androidSectionIsPartOfEquality() {
+        val unvalidated = constraints {
             requiresNetwork = true
+            android { allowsUnvalidatedNetwork = true }
+        }
+
+        assertTrue(unvalidated.android.allowsUnvalidatedNetwork)
+        assertTrue(unvalidated.requiresNetwork)
+        assertNotEquals(Constraints.NETWORK_REQUIRED, unvalidated)
+        assertFalse(Constraints.NETWORK_REQUIRED.android.allowsUnvalidatedNetwork)
+    }
+
+    @Test
+    fun androidSectionAddsUp() {
+        val constraints = constraints {
+            android { allowsUnvalidatedNetwork = true }
             android { }
         }
 
-        assertEquals(Constraints.NETWORK_REQUIRED, constraints)
+        assertTrue(constraints.android.allowsUnvalidatedNetwork)
     }
 }
