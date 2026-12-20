@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 plugins {
     id("eu.tintera.background.android.library")
     id("eu.tintera.background.publish")
+    id("eu.tintera.background.abi")
 }
 kotlin {
 

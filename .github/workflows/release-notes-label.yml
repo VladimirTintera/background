@@ -6,10 +6,12 @@ on:
   pull_request:
     types: [opened, reopened, labeled, unlabeled, synchronize]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   label:
+    # The ruleset on main requires this check by its name.
     name: Has a release notes label
     runs-on: ubuntu-latest
     steps:
@@ -21,4 +23,31 @@ jobs:
             exit 0
           fi
           echo "::error::Add one of the labels breaking, enhancement, bug, dependencies or internal. It decides the section of the release notes; internal leaves the PR out."
+          exit 1
+
+      # Only the diff is read, nothing from the pull request runs, so checking out a fork is safe here.
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A line removed from an ABI dump (`*.api`, see "Public API" in docs/development.md) is a declaration that
+      # compiled consumers may still call: removed, renamed or with a changed signature, which includes a parameter
+      # added to a constructor or function even with a default value. Added lines alone are compatible. Comment lines
+      # are left out: the target list at the top of a klib dump changes when a target is added.
+      - name: Breaking ABI changes are labelled breaking
+        env:
+          LABELS: ${{ toJSON(github.event.pull_request.labels.*.name) }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          removed=$(git diff --unified=0 "$BASE_SHA...$HEAD_SHA" -- '*.api' \
+            | grep -E '^-' | grep -vE '^--- (a/|/dev/null)' | grep -vE '^-[[:space:]]*//' || true)
+          if [ -z "$removed" ] || echo "$LABELS" | jq -e 'index("breaking")' > /dev/null; then
+            exit 0
+          fi
+          echo "::error::This pull request removes or changes public API in an ABI dump, so code compiled against the previous version can break. Label it breaking (and release it in a new minor version before 1.0), or keep the old declarations."
+          echo "Removed or changed lines:"
+          echo "$removed" | head -50
           exit 1

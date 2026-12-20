@@ -1,0 +1,4 @@
+public final class eu/tintera/background/tasks/JsonSerializerKt {
+	public static final fun jsonSerializer (Lkotlinx/serialization/KSerializer;)Leu/tintera/background/tasks/serialization/Serializer;
+}
+

@@ -1,0 +1,25 @@
+public final class eu/tintera/background/tasks/compat/Data {
+	public static final field Companion Leu/tintera/background/tasks/compat/Data$Companion;
+	public final fun empty ()Z
+	public final fun getBoolean (Ljava/lang/String;)Ljava/lang/Boolean;
+	public final fun getInt (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun getLong (Ljava/lang/String;)Ljava/lang/Long;
+	public final fun getMap ()Ljava/util/Map;
+	public final fun getString (Ljava/lang/String;)Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+	public final fun values ()Ljava/util/List;
+}
+
+public final class eu/tintera/background/tasks/compat/Data$Companion {
+	public final fun getEMPTY ()Leu/tintera/background/tasks/compat/Data;
+}
+
+public final class eu/tintera/background/tasks/compat/DataKt {
+	public static final fun taskDataOf ([Lkotlin/Pair;)Leu/tintera/background/tasks/compat/Data;
+}
+
+public final class eu/tintera/background/tasks/compat/TaskResult_DataExtKt {
+	public static final fun success (Leu/tintera/background/tasks/TaskResult$Companion;Leu/tintera/background/tasks/compat/Data;)Leu/tintera/background/tasks/TaskResult$Success;
+	public static synthetic fun success$default (Leu/tintera/background/tasks/TaskResult$Companion;Leu/tintera/background/tasks/compat/Data;ILjava/lang/Object;)Leu/tintera/background/tasks/TaskResult$Success;
+}
+

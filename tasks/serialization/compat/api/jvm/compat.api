@@ -1,0 +1,8 @@
+public final class eu/tintera/background/tasks/DataSerializerKt {
+	public static final fun dataSerializer ()Leu/tintera/background/tasks/serialization/Serializer;
+}
+
+public final class eu/tintera/background/tasks/TaskManager_DataKt {
+	public static final fun register (Leu/tintera/background/tasks/Registry;Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V
+}
+
