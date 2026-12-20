@@ -1,3 +1,12 @@
+public final class eu/tintera/background/tasks/AndroidConstraints {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class eu/tintera/background/tasks/AndroidConstraintsBuilder {
+}
+
 public final class eu/tintera/background/tasks/BackoffCriteria {
 	public synthetic fun <init> (Leu/tintera/background/tasks/BackoffPolicy;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Leu/tintera/background/tasks/BackoffPolicy;
@@ -21,14 +30,8 @@ public final class eu/tintera/background/tasks/BackoffPolicy : java/lang/Enum {
 
 public final class eu/tintera/background/tasks/Constraints {
 	public static final field Companion Leu/tintera/background/tasks/Constraints$Companion;
-	public fun <init> ()V
-	public fun <init> (ZZ)V
-	public synthetic fun <init> (ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Z
-	public final fun component2 ()Z
-	public final fun copy (ZZ)Leu/tintera/background/tasks/Constraints;
-	public static synthetic fun copy$default (Leu/tintera/background/tasks/Constraints;ZZILjava/lang/Object;)Leu/tintera/background/tasks/Constraints;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAndroid ()Leu/tintera/background/tasks/AndroidConstraints;
 	public final fun getRequiresDeviceIdle ()Z
 	public final fun getRequiresNetwork ()Z
 	public fun hashCode ()I
@@ -38,6 +41,21 @@ public final class eu/tintera/background/tasks/Constraints {
 public final class eu/tintera/background/tasks/Constraints$Companion {
 	public final fun getEMPTY ()Leu/tintera/background/tasks/Constraints;
 	public final fun getNETWORK_REQUIRED ()Leu/tintera/background/tasks/Constraints;
+}
+
+public final class eu/tintera/background/tasks/ConstraintsBuilder {
+	public final fun android (Lkotlin/jvm/functions/Function1;)V
+	public final fun getRequiresDeviceIdle ()Z
+	public final fun getRequiresNetwork ()Z
+	public final fun setRequiresDeviceIdle (Z)V
+	public final fun setRequiresNetwork (Z)V
+}
+
+public abstract interface annotation class eu/tintera/background/tasks/ConstraintsDsl : java/lang/annotation/Annotation {
+}
+
+public final class eu/tintera/background/tasks/ConstraintsKt {
+	public static final fun constraints (Lkotlin/jvm/functions/Function1;)Leu/tintera/background/tasks/Constraints;
 }
 
 public final class eu/tintera/background/tasks/ExistingPeriodicTaskPolicy : java/lang/Enum {

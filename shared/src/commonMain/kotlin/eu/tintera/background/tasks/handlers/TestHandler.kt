@@ -110,10 +110,7 @@ fun testTaskRequest(
             TestTypedTag(number = Random.nextInt(0, 1000))
         )
     },
-    constraints = Constraints(
-        requiresDeviceIdle = false,
-        requiresNetwork = false
-    ),
+    constraints = Constraints.EMPTY,
     initialDelay = initialDelay,
 )
 

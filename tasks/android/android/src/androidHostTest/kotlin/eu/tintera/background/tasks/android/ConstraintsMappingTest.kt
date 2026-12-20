@@ -2,6 +2,7 @@ package eu.tintera.background.tasks.android
 
 import androidx.work.NetworkType
 import eu.tintera.background.tasks.Constraints
+import eu.tintera.background.tasks.constraints
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -23,7 +24,7 @@ class ConstraintsMappingTest {
 
     @Test
     fun deviceIdleDoesNotRequireNetwork() {
-        val work = Constraints(requiresDeviceIdle = true).toWorkConstraints()
+        val work = constraints { requiresDeviceIdle = true }.toWorkConstraints()
 
         assertEquals(NetworkType.NOT_REQUIRED, work.requiredNetworkType)
         assertTrue(work.requiresDeviceIdle())
@@ -31,7 +32,7 @@ class ConstraintsMappingTest {
 
     @Test
     fun networkDoesNotRequireDeviceIdle() {
-        val work = Constraints(requiresNetwork = true).toWorkConstraints()
+        val work = constraints { requiresNetwork = true }.toWorkConstraints()
 
         assertEquals(NetworkType.CONNECTED, work.requiredNetworkType)
         assertFalse(work.requiresDeviceIdle())
@@ -39,7 +40,10 @@ class ConstraintsMappingTest {
 
     @Test
     fun bothConstraintsApplyTogether() {
-        val work = Constraints(requiresNetwork = true, requiresDeviceIdle = true).toWorkConstraints()
+        val work = constraints {
+            requiresNetwork = true
+            requiresDeviceIdle = true
+        }.toWorkConstraints()
 
         assertEquals(NetworkType.CONNECTED, work.requiredNetworkType)
         assertTrue(work.requiresDeviceIdle())
