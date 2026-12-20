@@ -10,6 +10,10 @@ open annotation class eu.tintera.background.tasks.migrations/MigrationDsl : kotl
     constructor <init>() // eu.tintera.background.tasks.migrations/MigrationDsl.<init>|<init>(){}[0]
 }
 
+open annotation class eu.tintera.background.tasks/ConstraintsDsl : kotlin/Annotation { // eu.tintera.background.tasks/ConstraintsDsl|null[0]
+    constructor <init>() // eu.tintera.background.tasks/ConstraintsDsl.<init>|<init>(){}[0]
+}
+
 open annotation class eu.tintera.background.tasks/InternalTasksApi : kotlin/Annotation { // eu.tintera.background.tasks/InternalTasksApi|null[0]
     constructor <init>() // eu.tintera.background.tasks/InternalTasksApi.<init>|<init>(){}[0]
 }
@@ -292,6 +296,21 @@ final class eu.tintera.background.tasks.migrations/MigrationsBuilder { // eu.tin
     final fun build(): kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> // eu.tintera.background.tasks.migrations/MigrationsBuilder.build|build(){}[0]
 }
 
+final class eu.tintera.background.tasks/AndroidConstraints { // eu.tintera.background.tasks/AndroidConstraints|null[0]
+    final val allowsUnvalidatedNetwork // eu.tintera.background.tasks/AndroidConstraints.allowsUnvalidatedNetwork|{}allowsUnvalidatedNetwork[0]
+        final fun <get-allowsUnvalidatedNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraints.allowsUnvalidatedNetwork.<get-allowsUnvalidatedNetwork>|<get-allowsUnvalidatedNetwork>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraints.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/AndroidConstraints.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.tintera.background.tasks/AndroidConstraints.toString|toString(){}[0]
+}
+
+final class eu.tintera.background.tasks/AndroidConstraintsBuilder { // eu.tintera.background.tasks/AndroidConstraintsBuilder|null[0]
+    final var allowsUnvalidatedNetwork // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork|{}allowsUnvalidatedNetwork[0]
+        final fun <get-allowsUnvalidatedNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork.<get-allowsUnvalidatedNetwork>|<get-allowsUnvalidatedNetwork>(){}[0]
+        final fun <set-allowsUnvalidatedNetwork>(kotlin/Boolean) // eu.tintera.background.tasks/AndroidConstraintsBuilder.allowsUnvalidatedNetwork.<set-allowsUnvalidatedNetwork>|<set-allowsUnvalidatedNetwork>(kotlin.Boolean){}[0]
+}
+
 final class eu.tintera.background.tasks/BackoffCriteria { // eu.tintera.background.tasks/BackoffCriteria|null[0]
     constructor <init>(eu.tintera.background.tasks/BackoffPolicy, kotlin.time/Duration) // eu.tintera.background.tasks/BackoffCriteria.<init>|<init>(eu.tintera.background.tasks.BackoffPolicy;kotlin.time.Duration){}[0]
 
@@ -309,16 +328,13 @@ final class eu.tintera.background.tasks/BackoffCriteria { // eu.tintera.backgrou
 }
 
 final class eu.tintera.background.tasks/Constraints { // eu.tintera.background.tasks/Constraints|null[0]
-    constructor <init>(kotlin/Boolean = ..., kotlin/Boolean = ...) // eu.tintera.background.tasks/Constraints.<init>|<init>(kotlin.Boolean;kotlin.Boolean){}[0]
-
+    final val android // eu.tintera.background.tasks/Constraints.android|{}android[0]
+        final fun <get-android>(): eu.tintera.background.tasks/AndroidConstraints // eu.tintera.background.tasks/Constraints.android.<get-android>|<get-android>(){}[0]
     final val requiresDeviceIdle // eu.tintera.background.tasks/Constraints.requiresDeviceIdle|{}requiresDeviceIdle[0]
         final fun <get-requiresDeviceIdle>(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.requiresDeviceIdle.<get-requiresDeviceIdle>|<get-requiresDeviceIdle>(){}[0]
     final val requiresNetwork // eu.tintera.background.tasks/Constraints.requiresNetwork|{}requiresNetwork[0]
         final fun <get-requiresNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.requiresNetwork.<get-requiresNetwork>|<get-requiresNetwork>(){}[0]
 
-    final fun component1(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.component1|component1(){}[0]
-    final fun component2(): kotlin/Boolean // eu.tintera.background.tasks/Constraints.component2|component2(){}[0]
-    final fun copy(kotlin/Boolean = ..., kotlin/Boolean = ...): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/Constraints.copy|copy(kotlin.Boolean;kotlin.Boolean){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.tintera.background.tasks/Constraints.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.tintera.background.tasks/Constraints.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.tintera.background.tasks/Constraints.toString|toString(){}[0]
@@ -329,6 +345,17 @@ final class eu.tintera.background.tasks/Constraints { // eu.tintera.background.t
         final val NETWORK_REQUIRED // eu.tintera.background.tasks/Constraints.Companion.NETWORK_REQUIRED|{}NETWORK_REQUIRED[0]
             final fun <get-NETWORK_REQUIRED>(): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/Constraints.Companion.NETWORK_REQUIRED.<get-NETWORK_REQUIRED>|<get-NETWORK_REQUIRED>(){}[0]
     }
+}
+
+final class eu.tintera.background.tasks/ConstraintsBuilder { // eu.tintera.background.tasks/ConstraintsBuilder|null[0]
+    final var requiresDeviceIdle // eu.tintera.background.tasks/ConstraintsBuilder.requiresDeviceIdle|{}requiresDeviceIdle[0]
+        final fun <get-requiresDeviceIdle>(): kotlin/Boolean // eu.tintera.background.tasks/ConstraintsBuilder.requiresDeviceIdle.<get-requiresDeviceIdle>|<get-requiresDeviceIdle>(){}[0]
+        final fun <set-requiresDeviceIdle>(kotlin/Boolean) // eu.tintera.background.tasks/ConstraintsBuilder.requiresDeviceIdle.<set-requiresDeviceIdle>|<set-requiresDeviceIdle>(kotlin.Boolean){}[0]
+    final var requiresNetwork // eu.tintera.background.tasks/ConstraintsBuilder.requiresNetwork|{}requiresNetwork[0]
+        final fun <get-requiresNetwork>(): kotlin/Boolean // eu.tintera.background.tasks/ConstraintsBuilder.requiresNetwork.<get-requiresNetwork>|<get-requiresNetwork>(){}[0]
+        final fun <set-requiresNetwork>(kotlin/Boolean) // eu.tintera.background.tasks/ConstraintsBuilder.requiresNetwork.<set-requiresNetwork>|<set-requiresNetwork>(kotlin.Boolean){}[0]
+
+    final fun android(kotlin/Function1<eu.tintera.background.tasks/AndroidConstraintsBuilder, kotlin/Unit>) // eu.tintera.background.tasks/ConstraintsBuilder.android|android(kotlin.Function1<eu.tintera.background.tasks.AndroidConstraintsBuilder,kotlin.Unit>){}[0]
 }
 
 final class eu.tintera.background.tasks/ForegroundInfo { // eu.tintera.background.tasks/ForegroundInfo|null[0]
@@ -511,6 +538,7 @@ final fun (kotlin.collections/List<eu.tintera.background.tasks/TaskRequest<*>>).
 final fun (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/contains(kotlin/String): kotlin/Boolean // eu.tintera.background.tasks/contains|contains@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(kotlin.String){}[0]
 final fun (kotlin.collections/Set<eu.tintera.background.tasks/Tag>).eu.tintera.background.tasks/labels(): kotlin.collections/List<kotlin/String> // eu.tintera.background.tasks/labels|labels@kotlin.collections.Set<eu.tintera.background.tasks.Tag>(){}[0]
 final fun eu.tintera.background.tasks.migrations/migrations(kotlin/Function1<eu.tintera.background.tasks.migrations/MigrationsBuilder, kotlin/Unit>): kotlin.collections/List<eu.tintera.background.tasks.migrations/Migration> // eu.tintera.background.tasks.migrations/migrations|migrations(kotlin.Function1<eu.tintera.background.tasks.migrations.MigrationsBuilder,kotlin.Unit>){}[0]
+final fun eu.tintera.background.tasks/constraints(kotlin/Function1<eu.tintera.background.tasks/ConstraintsBuilder, kotlin/Unit>): eu.tintera.background.tasks/Constraints // eu.tintera.background.tasks/constraints|constraints(kotlin.Function1<eu.tintera.background.tasks.ConstraintsBuilder,kotlin.Unit>){}[0]
 final fun eu.tintera.background.tasks/tags(kotlin/Function1<eu.tintera.background.tasks/TagsBuilder, kotlin/Unit>): kotlin.collections/Set<eu.tintera.background.tasks/Tag> // eu.tintera.background.tasks/tags|tags(kotlin.Function1<eu.tintera.background.tasks.TagsBuilder,kotlin.Unit>){}[0]
 final inline fun (eu.tintera.background.tasks.migrations/MigrationsBuilder).eu.tintera.background.tasks.migrations/migration(kotlin/Int, kotlin/Int, kotlin/Function1<eu.tintera.background.tasks.migrations/MigrationBuilder, kotlin/Unit>) // eu.tintera.background.tasks.migrations/migration|migration@eu.tintera.background.tasks.migrations.MigrationsBuilder(kotlin.Int;kotlin.Int;kotlin.Function1<eu.tintera.background.tasks.migrations.MigrationBuilder,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (eu.tintera.background.tasks/Registry).eu.tintera.background.tasks/registering(kotlin/Function0<#A>): #A // eu.tintera.background.tasks/registering|registering@eu.tintera.background.tasks.Registry(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]

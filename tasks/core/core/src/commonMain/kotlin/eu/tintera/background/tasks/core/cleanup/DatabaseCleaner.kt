@@ -32,7 +32,7 @@ internal class DatabaseCleaner(
             taskManager.enqueuePeriodicUniqueTask(
                 task = taskRequest(
                     identifier = IDENTIFIER,
-                    constraints = Constraints(requiresDeviceIdle = false),
+                    constraints = Constraints.EMPTY,
                     data = Unit
                 ),
                 existingTaskPolicy = ExistingPeriodicTaskPolicy.Replace,
